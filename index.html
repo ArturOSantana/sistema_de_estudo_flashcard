@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Flashcards de Anatomia - Sistema de estudo interativo">
+    <title>Flashcards de Anatomia</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>Flashcards de estudo</h1>
+            <p class="subtitle">Sistema de Estudo e Fixação</p>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="currentCard">0</span> / <span id="totalCards">0</span>
+            </div>
+        </div>
+
+        <!-- Topic Selection -->
+        <div class="topic-selection" id="topicSelection">
+            <h2>Selecione um Tópico</h2>
+            
+            <!-- Difficulty Filter -->
+            <div class="difficulty-filter">
+                <h3>Nível de Dificuldade</h3>
+                <div class="filter-buttons">
+                    <button class="filter-btn active" data-difficulty="all">
+                        Todos
+                    </button>
+                    <button class="filter-btn" data-difficulty="1">
+                        Básico
+                    </button>
+                    <button class="filter-btn" data-difficulty="2">
+                        Intermediário
+                    </button>
+                    <button class="filter-btn" data-difficulty="3">
+                        Avançado
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Tutorial Rápido -->
+            <div class="tutorial-box" style="background: #e3f2fd; padding: 20px; border-radius: 12px; margin-bottom: 30px; border-left: 4px solid #2196f3;">
+                <h3 style="margin-top: 0; color: #1976d2; font-size: 1.1rem;">COMO USAR</h3>
+                <ol style="margin: 10px 0; padding-left: 20px; line-height: 1.8;">
+                    <li><strong>Escolha um filtro</strong> de dificuldade acima (opcional)</li>
+                    <li><strong>Clique em um tópico</strong> abaixo para começar</li>
+                    <li><strong>Toque no card</strong> para ver a resposta</li>
+                    <li><strong>Marque seu conhecimento:</strong> Sei / Revisar / Não Sei</li>
+                    <li><strong>Use as setas</strong> para navegar entre os cards</li>
+                </ol>
+                <p style="margin: 10px 0 0 0; font-size: 0.9rem; color: #555;">
+                    <strong>DICA:</strong> Seu progresso é salvo automaticamente!
+                </p>
+            </div>
+            
+            <div class="topic-grid">
+                <button class="topic-btn" data-topic="Sistema Esquelético">
+                    <div style="font-size: 1.2rem; font-weight: bold;">Sistema Esquelético</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">31 flashcards</div>
+                </button>
+                <button class="topic-btn" data-topic="Sensação e Percepção">
+                    <div style="font-size: 1.2rem; font-weight: bold;">Sensação e Percepção</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">41 flashcards</div>
+                </button>
+                <button class="topic-btn" data-topic="Tecidos e Sistema Tegumentar">
+                    <div style="font-size: 1.2rem; font-weight: bold;">Tecidos e Sistema Tegumentar</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">29 flashcards</div>
+                </button>
+                <button class="topic-btn" data-topic="Conceitos Anatômicos">
+                    <div style="font-size: 1.2rem; font-weight: bold;">Conceitos Anatômicos</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">18 flashcards</div>
+                </button>
+                <button class="topic-btn" data-topic="Sistema Muscular">
+                    <div style="font-size: 1.2rem; font-weight: bold;">Sistema Muscular</div>
+                    <div style="font-size: 0.9rem; opacity: 0.8; margin-top: 5px;">18 flashcards</div>
+                </button>
+            </div>
+        </div>
+
+        <!-- Flashcard Container -->
+        <div class="flashcard-container" id="flashcardContainer" style="display: none;">
+            <div class="flashcard" id="flashcard">
+                <div class="flashcard-inner">
+                    <div class="flashcard-front">
+                            <div class="card-topic" id="cardTopic"></div>
+                            <div class="card-content" id="cardQuestion"></div>
+                            <div class="tap-hint">Toque para ver a resposta</div>
+                        </div>
+                        <div class="flashcard-back">
+                            <div class="card-topic" id="cardTopicBack"></div>
+                            <div class="card-content" id="cardAnswer"></div>
+                            <div class="tap-hint">Toque para voltar</div>
+                        </div>
+                </div>
+            </div>
+
+            <!-- Navigation Buttons -->
+            <div class="navigation">
+                <button class="nav-btn" id="prevBtn">
+                    ← Anterior
+                </button>
+                <button class="nav-btn shuffle-btn" id="shuffleBtn" title="Embaralhar">
+                    ⟲
+                </button>
+                <button class="nav-btn" id="nextBtn">
+                    Próximo →
+                </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="action-buttons">
+                <button class="action-btn know-btn" id="knowBtn">
+                    ✓ Sei
+                </button>
+                <button class="action-btn study-btn" id="studyBtn">
+                    Revisar
+                </button>
+                <button class="action-btn dont-know-btn" id="dontKnowBtn">
+                    ✗ Não Sei
+                </button>
+            </div>
+
+            <!-- Back to Topics -->
+            <button class="back-btn" id="backBtn">
+                ← Voltar aos Tópicos
+            </button>
+        </div>
+
+        <!-- Statistics -->
+        <div class="statistics" id="statistics" style="display: none;">
+            <h3>Estatísticas da Sessão</h3>
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <span class="stat-label">Sei:</span>
+                    <span class="stat-value know" id="knowCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Revisar:</span>
+                    <span class="stat-value study" id="studyCount">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Não Sei:</span>
+                    <span class="stat-value dont-know" id="dontKnowCount">0</span>
+                </div>
+            </div>
+            <button class="report-btn" id="reportBtn">
+                Ver Relatório Detalhado
+            </button>
+        </div>
+
+        <!-- Detailed Report Modal -->
+        <div class="modal" id="reportModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2>Relatório Detalhado de Desempenho</h2>
+                    <button class="close-modal" id="closeModal">&times;</button>
+                </div>
+                <div class="modal-body" id="reportContent">
+                    <!-- Conteúdo será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>Dica: Use os botões de ação para marcar seu progresso</p>
+            <p class="version">v2.0 - Sistema de Estudo de Anatomia</p>
+        </footer>
+    </div>
+
+    <script src="flashcards-data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
