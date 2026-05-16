@@ -27,7 +27,12 @@
 
         <!-- Topic Selection -->
         <div class="topic-selection" id="topicSelection">
-            <h2>Selecione um Tópico</h2>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="margin: 0;">Selecione um Tópico</h2>
+                <button onclick="showGeneralReport()" style="padding: 10px 20px; background: #1976d2; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+                    Relatório Geral
+                </button>
+            </div>
             
             <!-- Difficulty Filter -->
             <div class="difficulty-filter">
@@ -153,9 +158,14 @@
                     <span class="stat-value dont-know" id="dontKnowCount">0</span>
                 </div>
             </div>
-            <button class="report-btn" id="reportBtn">
-                Ver Relatório Detalhado
-            </button>
+            <div style="display: flex; gap: 10px; margin-top: 15px;">
+                <button class="report-btn" id="reportBtn" style="flex: 1;">
+                    Ver Relatório Detalhado
+                </button>
+                <button class="report-btn" id="exportBtn" style="flex: 1; background: #2e7d32;">
+                    Exportar Relatório
+                </button>
+            </div>
         </div>
 
         <!-- Detailed Report Modal -->

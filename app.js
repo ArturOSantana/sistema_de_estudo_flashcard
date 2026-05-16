@@ -1,4 +1,5 @@
 // Estado da aplicação
+let userName = localStorage.getItem('userName') || '';
 let currentTopic = null;
 let currentCards = [];
 let currentIndex = 0;
@@ -61,6 +62,160 @@ topicButtons.forEach(button => {
 
 // Event Listeners para navegação
 prevBtn.addEventListener('click', showPreviousCard);
+
+
+// Função para gerar relatório geral de todos os tópicos
+function showGeneralReport() {
+    const allHistory = JSON.parse(localStorage.getItem('allCardHistory') || '[]');
+    
+    if (allHistory.length === 0) {
+        alert('Você ainda não estudou nenhum card. Comece estudando um tópico!');
+        return;
+    }
+    
+    // Agrupar por tópico
+    const byTopic = {};
+    allHistory.forEach(card => {
+        if (!byTopic[card.topic]) {
+            byTopic[card.topic] = { know: 0, study: 0, dontKnow: 0, total: 0 };
+        }
+        const lastResponse = card.responses[card.responses.length - 1];
+        if (lastResponse === 'know') byTopic[card.topic].know++;
+        else if (lastResponse === 'study') byTopic[card.topic].study++;
+        else if (lastResponse === 'dontKnow') byTopic[card.topic].dontKnow++;
+        byTopic[card.topic].total++;
+    });
+    
+    // Calcular totais gerais
+    const totalKnow = Object.values(byTopic).reduce((sum, t) => sum + t.know, 0);
+    const totalStudy = Object.values(byTopic).reduce((sum, t) => sum + t.study, 0);
+    const totalDontKnow = Object.values(byTopic).reduce((sum, t) => sum + t.dontKnow, 0);
+    const grandTotal = totalKnow + totalStudy + totalDontKnow;
+    const overallPercentage = Math.round((totalKnow / grandTotal) * 100);
+    
+    let html = `
+        <div class="report-section">
+            <h3>RELATÓRIO GERAL DE ESTUDOS</h3>
+            <div class="report-item">
+                <span class="report-item-label">Estudante:</span>
+                <span class="report-item-value">${userName || 'Não informado'}</span>
+            </div>
+            <div class="report-item">
+                <span class="report-item-label">Data:</span>
+                <span class="report-item-value">${new Date().toLocaleString('pt-BR')}</span>
+            </div>
+            <div class="report-item">
+                <span class="report-item-label">Total de Cards Estudados:</span>
+                <span class="report-item-value">${grandTotal}</span>
+            </div>
+            <div class="report-item">
+                <span class="report-item-label">Aproveitamento Geral:</span>
+                <span class="report-item-value" style="color: ${overallPercentage >= 70 ? 'var(--secondary-color)' : overallPercentage >= 50 ? 'var(--warning-color)' : 'var(--danger-color)'}">
+                    ${overallPercentage}%
+                </span>
+            </div>
+        </div>
+        
+        <div class="report-section">
+            <h3>RESUMO POR TÓPICO</h3>
+            ${Object.entries(byTopic).map(([topic, stats]) => {
+                const percentage = Math.round((stats.know / stats.total) * 100);
+                return `
+                    <div style="margin-bottom: 20px; padding: 15px; background: #f8f9fa; border-radius: 10px;">
+                        <h4 style="margin: 0 0 10px 0; color: #2e7d32;">${topic}</h4>
+                        <div class="report-item">
+                            <span class="report-item-label">Cards Estudados:</span>
+                            <span class="report-item-value">${stats.total}</span>
+                        </div>
+                        <div class="report-item">
+                            <span class="report-item-label">Aproveitamento:</span>
+                            <span class="report-item-value" style="color: ${percentage >= 70 ? 'var(--secondary-color)' : percentage >= 50 ? 'var(--warning-color)' : 'var(--danger-color)'}">
+                                ${percentage}%
+                            </span>
+                        </div>
+                        <div style="display: flex; gap: 10px; margin-top: 10px;">
+                            <span style="color: var(--secondary-color);">Sei: ${stats.know}</span>
+                            <span style="color: var(--warning-color);">Revisar: ${stats.study}</span>
+                            <span style="color: var(--danger-color);">Não Sei: ${stats.dontKnow}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('')}
+        </div>
+        
+        <div class="report-section">
+            <h3>ESTATÍSTICAS GERAIS</h3>
+            <div class="report-chart">
+                <div class="chart-bar">
+                    <span class="chart-label">Sei</span>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill know" style="width: ${(totalKnow/grandTotal)*100}%">
+                            ${totalKnow}
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <span class="chart-label">Revisar</span>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill study" style="width: ${(totalStudy/grandTotal)*100}%">
+                            ${totalStudy}
+                        </div>
+                    </div>
+                </div>
+                <div class="chart-bar">
+                    <span class="chart-label">Não Sei</span>
+                    <div class="chart-bar-container">
+                        <div class="chart-bar-fill dont-know" style="width: ${(totalDontKnow/grandTotal)*100}%">
+                            ${totalDontKnow}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="report-section">
+            <h3>RECOMENDAÇÕES</h3>
+            <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
+                ${overallPercentage >= 80 ? 
+                    `<p><strong>EXCELENTE, ${userName}!</strong> Você está dominando o conteúdo em todos os tópicos. Continue praticando!</p>` :
+                    overallPercentage >= 60 ?
+                    '<p><strong>BOM TRABALHO!</strong> Revise os tópicos com menor aproveitamento e continue estudando.</p>' :
+                    '<p><strong>CONTINUE PRATICANDO!</strong> Foque nos tópicos com mais dificuldade e revise com frequência.</p>'
+                }
+            </div>
+        </div>
+        
+        <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #f57c00;">
+            <p style="margin: 0 0 10px 0; font-weight: bold; color: #856404;">📱 Dica para tirar print no celular:</p>
+            <p style="margin: 0 0 15px 0; color: #856404; font-size: 14px;">Role a tela para ver todo o relatório, depois tire um print (screenshot) da tela para salvar o relatório completo.</p>
+            <button onclick="exportReport()" style="width: 100%; padding: 12px; background: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px;">
+                📥 Exportar Relatório (TXT)
+            </button>
+        </div>
+    `;
+    
+    reportContent.innerHTML = html;
+    reportModal.style.display = 'flex';
+}
+
+// Salvar histórico geral ao marcar card
+function saveToGeneralHistory(card, response) {
+    const allHistory = JSON.parse(localStorage.getItem('allCardHistory') || '[]');
+    const existingIndex = allHistory.findIndex(h => h.question === card.question && h.topic === card.topic);
+    
+    if (existingIndex >= 0) {
+        allHistory[existingIndex].responses.push(response);
+    } else {
+        allHistory.push({
+            question: card.question,
+            topic: card.topic,
+            difficulty: card.difficulty,
+            responses: [response]
+        });
+    }
+    
+    localStorage.setItem('allCardHistory', JSON.stringify(allHistory));
+}
 nextBtn.addEventListener('click', showNextCard);
 shuffleBtn.addEventListener('click', shuffleCards);
 backBtn.addEventListener('click', backToTopics);
@@ -72,6 +227,7 @@ dontKnowBtn.addEventListener('click', () => markCard('dontKnow'));
 
 // Event Listeners para relatório
 reportBtn.addEventListener('click', showDetailedReport);
+document.getElementById('exportBtn').addEventListener('click', exportReport);
 closeModal.addEventListener('click', () => {
     reportModal.style.display = 'none';
 });
@@ -254,11 +410,16 @@ function shuffleCards() {
 }
 
 function markCard(type) {
+    const currentCard = currentCards[currentIndex];
+    
     // Registrar resposta no histórico
     cardHistory[currentIndex].responses.push({
         type: type,
         timestamp: new Date().toISOString()
     });
+    
+    // Salvar no histórico geral
+    saveToGeneralHistory(currentCard, type);
     
     // Atualizar estatísticas
     statistics[type]++;
@@ -353,7 +514,11 @@ function showDetailedReport() {
     // Gerar HTML do relatório
     let html = `
         <div class="report-section">
-            <h3>📊 Resumo Geral</h3>
+            <h3>RESUMO GERAL</h3>
+            <div class="report-item">
+                <span class="report-item-label">Estudante:</span>
+                <span class="report-item-value">${userName || 'Não informado'}</span>
+            </div>
             <div class="report-item">
                 <span class="report-item-label">Total de Respostas:</span>
                 <span class="report-item-value">${total}</span>
@@ -366,7 +531,7 @@ function showDetailedReport() {
             </div>
             <div class="report-chart">
                 <div class="chart-bar">
-                    <span class="chart-label">✓ Sei</span>
+                    <span class="chart-label">Sei</span>
                     <div class="chart-bar-container">
                         <div class="chart-bar-fill know" style="width: ${(statistics.know/total)*100}%">
                             ${statistics.know}
@@ -374,7 +539,7 @@ function showDetailedReport() {
                     </div>
                 </div>
                 <div class="chart-bar">
-                    <span class="chart-label">📝 Revisar</span>
+                    <span class="chart-label">Revisar</span>
                     <div class="chart-bar-container">
                         <div class="chart-bar-fill study" style="width: ${(statistics.study/total)*100}%">
                             ${statistics.study}
@@ -382,7 +547,7 @@ function showDetailedReport() {
                     </div>
                 </div>
                 <div class="chart-bar">
-                    <span class="chart-label">✗ Não Sei</span>
+                    <span class="chart-label">Não Sei</span>
                     <div class="chart-bar-container">
                         <div class="chart-bar-fill dont-know" style="width: ${(statistics.dontKnow/total)*100}%">
                             ${statistics.dontKnow}
@@ -393,7 +558,7 @@ function showDetailedReport() {
         </div>
         
         <div class="report-section">
-            <h3>🎯 Desempenho por Dificuldade</h3>
+            <h3>DESEMPENHO POR DIFICULDADE</h3>
             ${[1, 2, 3].map(diff => {
                 const diffData = byDifficulty[diff];
                 const diffTotal = diffData.know + diffData.study + diffData.dontKnow;
@@ -413,7 +578,7 @@ function showDetailedReport() {
         
         ${mostMissed.length > 0 ? `
         <div class="report-section">
-            <h3>⚠️ Cards que Mais Errou</h3>
+            <h3>CARDS QUE MAIS ERROU</h3>
             ${mostMissed.map(card => `
                 <div class="report-item">
                     <span class="report-item-label">${card.question.substring(0, 50)}...</span>
@@ -423,14 +588,14 @@ function showDetailedReport() {
                 </div>
             `).join('')}
             <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
-                💡 Dica: Revise estes cards com mais atenção!
+                <strong>DICA:</strong> Revise estes cards com mais atenção!
             </p>
         </div>
         ` : ''}
         
         ${mostCorrect.length > 0 ? `
         <div class="report-section">
-            <h3>⭐ Cards que Mais Acertou</h3>
+            <h3>CARDS QUE MAIS ACERTOU</h3>
             ${mostCorrect.map(card => `
                 <div class="report-item">
                     <span class="report-item-label">${card.question.substring(0, 50)}...</span>
@@ -440,22 +605,22 @@ function showDetailedReport() {
                 </div>
             `).join('')}
             <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
-                🎉 Parabéns! Você domina estes conceitos!
+                <strong>PARABÉNS, ${userName}!</strong> Você domina estes conceitos!
             </p>
         </div>
         ` : ''}
         
         <div class="report-section">
-            <h3>💡 Recomendações</h3>
+            <h3>RECOMENDAÇÕES</h3>
             <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
-                ${percentage >= 80 ? 
-                    '<p>🌟 <strong>Excelente!</strong> Você está dominando o conteúdo. Continue praticando para manter o conhecimento.</p>' :
+                ${percentage >= 80 ?
+                    `<p><strong>EXCELENTE, ${userName}!</strong> Você está dominando o conteúdo. Continue praticando para manter o conhecimento.</p>` :
                     percentage >= 60 ?
-                    '<p>📚 <strong>Bom trabalho!</strong> Revise os cards marcados como "Não Sei" e continue estudando.</p>' :
-                    '<p>💪 <strong>Continue praticando!</strong> Foque nos cards de nível básico primeiro e revise com frequência.</p>'
+                    '<p><strong>BOM TRABALHO!</strong> Revise os cards marcados como "Não Sei" e continue estudando.</p>' :
+                    '<p><strong>CONTINUE PRATICANDO!</strong> Foque nos cards de nível básico primeiro e revise com frequência.</p>'
                 }
                 ${statistics.dontKnow > statistics.know ?
-                    '<p style="margin-top: 10px;">⚠️ Você marcou mais cards como "Não Sei" do que "Sei". Considere revisar o material antes de continuar.</p>' :
+                    '<p style="margin-top: 10px;"><strong>ATENÇÃO:</strong> Você marcou mais cards como "Não Sei" do que "Sei". Considere revisar o material antes de continuar.</p>' :
                     ''
                 }
             </div>
@@ -602,3 +767,71 @@ ESC: Fechar modal
 `);
 
 
+
+// Verificar e solicitar nome do usuário ao carregar
+window.addEventListener('DOMContentLoaded', () => {
+    if (!userName) {
+        const name = prompt('Olá! Para começar, digite seu nome:');
+        if (name && name.trim()) {
+            userName = name.trim();
+            localStorage.setItem('userName', userName);
+            updateWelcomeMessage();
+        }
+    } else {
+        updateWelcomeMessage();
+    }
+});
+
+// Atualizar mensagem de boas-vindas
+function updateWelcomeMessage() {
+    const welcomeMsg = document.getElementById('welcomeMessage');
+    if (welcomeMsg && userName) {
+        welcomeMsg.textContent = `Olá, ${userName}! Pronto para estudar?`;
+    }
+}
+
+// Função para exportar relatório
+function exportReport() {
+    const reportText = generateReportText();
+    const blob = new Blob([reportText], { type: 'text/plain' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `relatorio-estudo-${userName || 'usuario'}-${new Date().toISOString().split('T')[0]}.txt`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+}
+
+// Gerar texto do relatório
+function generateReportText() {
+    const date = new Date().toLocaleString('pt-BR');
+    let text = `RELATÓRIO DE ESTUDO - FLASHCARDS DE ANATOMIA\n`;
+    text += `${'='.repeat(60)}\n\n`;
+    text += `Estudante: ${userName || 'Não informado'}\n`;
+    text += `Data: ${date}\n`;
+    text += `Tópico: ${currentTopic || 'Não selecionado'}\n\n`;
+    
+    text += `ESTATÍSTICAS GERAIS\n`;
+    text += `${'-'.repeat(60)}\n`;
+    text += `Total de cards estudados: ${statistics.know + statistics.study + statistics.dontKnow}\n`;
+    text += `Sei: ${statistics.know} (${((statistics.know / (statistics.know + statistics.study + statistics.dontKnow)) * 100 || 0).toFixed(1)}%)\n`;
+    text += `Revisar: ${statistics.study} (${((statistics.study / (statistics.know + statistics.study + statistics.dontKnow)) * 100 || 0).toFixed(1)}%)\n`;
+    text += `Não Sei: ${statistics.dontKnow} (${((statistics.dontKnow / (statistics.know + statistics.study + statistics.dontKnow)) * 100 || 0).toFixed(1)}%)\n\n`;
+    
+    text += `CARDS PARA REVISAR\n`;
+    text += `${'-'.repeat(60)}\n`;
+    cardHistory.forEach((card, index) => {
+        const lastResponse = card.responses[card.responses.length - 1];
+        if (lastResponse === 'study' || lastResponse === 'dontKnow') {
+            text += `${index + 1}. ${card.question.substring(0, 60)}...\n`;
+            text += `   Status: ${lastResponse === 'study' ? 'Revisar' : 'Não Sei'}\n\n`;
+        }
+    });
+    
+    text += `\n${'-'.repeat(60)}\n`;
+    text += `Continue estudando! Bons estudos, ${userName}!\n`;
+    
+    return text;
+}
