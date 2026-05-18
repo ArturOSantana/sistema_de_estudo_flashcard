@@ -1,14 +1,18 @@
-# 📚 Flashcards de Anatomia
+# Sistema de Estudo - Anatomia e Psicologia
 
-Sistema interativo de flashcards para estudo e fixação de conteúdo de Anatomia, desenvolvido com HTML, CSS e JavaScript puro.
+Sistema interativo de flashcards e simulados para estudo e fixação de conteúdo de Anatomia e Processos Psicológicos Básicos, desenvolvido com HTML, CSS e JavaScript puro.
 
-## 🎯 Sobre o Projeto
+## Sobre o Projeto
 
-Aplicação web responsiva criada para facilitar o aprendizado de Anatomia através de flashcards interativos baseados em conteúdo real de aulas universitárias. O sistema foi otimizado para dispositivos móveis e oferece uma experiência de estudo focada e eficiente.
+Aplicação web responsiva criada para facilitar o aprendizado através de dois modos de estudo:
+- **Flashcards**: Estudo interativo com cartões de revisão
+- **Simulados**: Avaliação por temas com questões objetivas
 
-## 📊 Conteúdo
+O sistema foi otimizado para dispositivos móveis e oferece uma experiência de estudo focada e eficiente, com relatórios detalhados e acompanhamento de progresso.
 
-### 137 Flashcards Organizados em 5 Tópicos:
+## Conteúdo
+
+### Modo Flashcards - 137 Cards em 5 Tópicos:
 
 1. **Sistema Esquelético** (31 cards)
    - Tecido ósseo e suas características
@@ -45,115 +49,172 @@ Aplicação web responsiva criada para facilitar o aprendizado de Anatomia atrav
    - Contração e modificações
    - Funções gerais
 
+### Modo Simulado - 240 Questões em 3 Disciplinas:
+
+#### Anatomia (75 questões - 5 temas):
+- Sistema Digestório (15 questões)
+- Sistema Urinário (15 questões)
+- Sistema Tegumentar (15 questões)
+- Sistema Muscular (15 questões)
+- Conceitos Anatômicos Básicos (15 questões)
+
+#### Processos Psicológicos Básicos (75 questões - 5 temas):
+- Pensamento (15 questões)
+- Emoções (15 questões)
+- Memória (15 questões)
+- Sensação e Percepção (15 questões)
+- Motivação (15 questões)
+
+#### História da Psicologia (90 questões - 6 temas):
+- Fundamentos (15 questões)
+- Estruturalismo (15 questões)
+- Funcionalismo (15 questões)
+- Behaviorismo (15 questões)
+- Gestalt (15 questões)
+- Psicanálise (15 questões)
+
 ### Níveis de Dificuldade:
-- 🟢 **Básico**: Conceitos fundamentais
-- 🟡 **Intermediário**: Conhecimento detalhado
-- 🔴 **Avançado**: Conteúdo especializado
+- **Básico**: Conceitos fundamentais (5 questões por tema)
+- **Intermediário**: Conhecimento detalhado (7 questões por tema)
+- **Avançado**: Conteúdo especializado (3 questões por tema)
 
-## ✨ Funcionalidades
+## Funcionalidades
 
-### Estudo Interativo
-- ✅ Navegação intuitiva entre cards
-- ✅ Animação de flip para revelar respostas
-- ✅ Sistema de marcação (Sei / Revisar / Não Sei)
-- ✅ Filtros por nível de dificuldade
-- ✅ Seleção de tópicos específicos
+### Modo Flashcards
+- Navegação intuitiva entre cards
+- Animação de flip para revelar respostas
+- Sistema de marcação (Sei / Revisar / Não Sei)
+- Filtros por nível de dificuldade
+- Seleção de tópicos específicos
+- Estatísticas detalhadas por tópico
+- Relatório de desempenho
+- Exportação de relatórios
+
+### Modo Simulado
+- Seleção de disciplina (Anatomia, Processos Psicológicos, História da Psicologia)
+- Seleção múltipla de temas dentro da disciplina
+- Filtro por dificuldade (Básico, Intermediário, Avançado)
+- 20 questões por simulado
+- Contador de questões disponíveis
+- Botões "Selecionar Todos" e "Limpar Seleção"
+- Relatório detalhado com desempenho por tema
+- Histórico de tentativas com comparação
+- Validação para não misturar disciplinas
 
 ### Acompanhamento de Progresso
-- ✅ Barra de progresso visual
-- ✅ Contador de cards estudados
-- ✅ Estatísticas detalhadas por tópico
-- ✅ Relatório de desempenho
-- ✅ Armazenamento local de progresso
+- Barra de progresso visual
+- Contador de cards/questões estudados
+- Estatísticas detalhadas por tópico e disciplina
+- Relatório de desempenho com gráficos
+- Histórico de tentativas anteriores
+- Comparação de desempenho entre tentativas
+- Armazenamento local de progresso
 
 ### Interface
-- ✅ Design mobile-first responsivo
-- ✅ Cores calmantes para concentração (tons de verde)
-- ✅ Atalhos de teclado
-- ✅ Navegação por gestos (swipe em mobile)
-- ✅ Interface limpa e profissional
+- Design mobile-first responsivo
+- Cores calmantes para concentração (tons de verde)
+- Atalhos de teclado
+- Navegação por gestos (swipe em mobile)
+- Interface limpa e profissional
+- Sem emojis, linguagem técnica
 
-## 🚀 Como Usar
+## Como Usar
 
 ### Localmente
 
 1. Clone ou baixe este repositório
 2. Abra o arquivo `index.html` em seu navegador
-3. Selecione um tópico para começar a estudar
+3. Escolha entre Flashcards ou Simulado
+4. Selecione os tópicos/disciplinas desejados
+5. Comece a estudar
 
 ### GitHub Pages
 
 Acesse: `https://seu-usuario.github.io/anatomia/`
 
-## ⌨️ Atalhos de Teclado
+## Atalhos de Teclado
 
-- `←` `→` : Navegar entre cards
-- `Espaço` : Virar card
-- `1` : Marcar como "Sei"
-- `2` : Marcar como "Revisar"
-- `3` : Marcar como "Não Sei"
-- `R` : Ver relatório detalhado
-- `ESC` : Fechar modal
+### Flashcards:
+- Setas esquerda/direita: Navegar entre cards
+- Espaço: Virar card
+- 1: Marcar como "Sei"
+- 2: Marcar como "Revisar"
+- 3: Marcar como "Não Sei"
+- R: Ver relatório detalhado
+- ESC: Fechar modal
 
-## 📱 Compatibilidade
+### Simulados:
+- 1-4: Selecionar opção de resposta
+- Enter: Confirmar resposta
+- Setas esquerda/direita: Navegar entre questões
 
-- ✅ Chrome/Edge (recomendado)
-- ✅ Firefox
-- ✅ Safari
-- ✅ Dispositivos móveis (iOS/Android)
+## Compatibilidade
 
-## 🛠️ Tecnologias
+- Chrome/Edge (recomendado)
+- Firefox
+- Safari
+- Dispositivos móveis (iOS/Android)
+
+## Tecnologias
 
 - HTML5
 - CSS3 (Flexbox, Grid, Animations)
 - JavaScript (ES6+)
 - LocalStorage API
 
-## 📂 Estrutura do Projeto
+## Estrutura do Projeto
 
 ```
 anatomia/
-├── index.html              # Página principal
-├── styles.css              # Estilos e design
-├── app.js                  # Lógica da aplicação
-├── flashcards-data.js      # Base de dados dos flashcards
-├── README.md               # Documentação
-├── DEPLOY.md               # Guia de deploy
-└── .gitignore             # Arquivos ignorados
+├── index.html                  # Página principal
+├── styles.css                  # Estilos e design
+├── app.js                      # Lógica da aplicação
+├── flashcards-data.js          # Base de dados dos flashcards
+├── quiz-data.js                # Base de dados dos simulados (legado)
+├── quiz-data-complete.js       # Base completa de questões (240 questões)
+├── README.md                   # Documentação
+├── CHANGELOG.md                # Histórico de mudanças
+└── .gitignore                  # Arquivos ignorados
 ```
 
-## 🎨 Design
+## Design
 
 O design foi cuidadosamente pensado para promover:
-- **Concentração**: Cores verdes suaves (#e8f5e9 → #a5d6a7)
+- **Concentração**: Cores verdes suaves
 - **Legibilidade**: Tipografia clara e espaçamento adequado
 - **Usabilidade**: Interface intuitiva e responsiva
 - **Acessibilidade**: Contraste adequado e navegação por teclado
+- **Profissionalismo**: Sem emojis, linguagem técnica
 
-## 📖 Fonte do Conteúdo
+## Fonte do Conteúdo
 
-Os flashcards foram criados a partir de material didático real de aulas de Anatomia ministradas pela Profa. Dra. Thais Catan e Profa. Ma. Elenice Esteves no Centro Universitário Católico Ítalo Brasileiro.
+Os flashcards e questões foram criados a partir de material didático real de aulas ministradas por:
+- Profa. Dra. Thais Catan (Anatomia)
+- Profa. Ma. Elenice Esteves (Processos Psicológicos Básicos)
 
-## 🤝 Contribuindo
+Centro Universitário Católico Ítalo Brasileiro
+
+## Contribuindo
 
 Sugestões e melhorias são bem-vindas! Sinta-se à vontade para:
 - Reportar bugs
 - Sugerir novos recursos
-- Adicionar mais flashcards
+- Adicionar mais flashcards ou questões
 - Melhorar a documentação
 
-## 📝 Licença
+## Licença
 
 Este projeto é de código aberto e está disponível para fins educacionais.
 
-## 👨‍💻 Desenvolvimento
+## Desenvolvimento
 
 Desenvolvido com foco em:
 - Performance
 - Experiência do usuário
 - Acessibilidade
 - Manutenibilidade do código
+- Alinhamento com conteúdo acadêmico real
 
 ---
 
-**Bons estudos! 📚🎓**
+Bons estudos!
