@@ -1,5 +1,6 @@
 // Estado da aplicação
 let userName = localStorage.getItem('userName') || '';
+let currentMode = null; // 'flashcard' ou 'quiz'
 let currentTopic = null;
 let currentCards = [];
 let currentIndex = 0;
@@ -12,8 +13,17 @@ let statistics = {
     dontKnow: 0
 };
 
-// Elementos DOM
+// Estado do Quiz
+let quizQuestions = [];
+let currentQuestionIndex = 0;
+let quizAnswers = [];
+let quizStartTime = null;
+let quizTopic = null;
+
+// Elementos DOM - Geral
+const modeSelection = document.getElementById('modeSelection');
 const topicSelection = document.getElementById('topicSelection');
+const progressContainer = document.querySelector('.progress-container');
 const flashcardContainer = document.getElementById('flashcardContainer');
 const flashcard = document.getElementById('flashcard');
 const cardQuestion = document.getElementById('cardQuestion');
@@ -42,6 +52,251 @@ const dontKnowBtn = document.getElementById('dontKnowBtn');
 const backBtn = document.getElementById('backBtn');
 const reportBtn = document.getElementById('reportBtn');
 const closeModal = document.getElementById('closeModal');
+
+// Elementos DOM - Quiz
+const quizTopicSelection = document.getElementById('quizTopicSelection');
+const quizContainer = document.getElementById('quizContainer');
+const quizTopicTitle = document.getElementById('quizTopicTitle');
+const currentQuestionSpan = document.getElementById('currentQuestion');
+const totalQuestionsSpan = document.getElementById('totalQuestions');
+const questionText = document.getElementById('questionText');
+const quizOptions = document.getElementById('quizOptions');
+const quizPrevBtn = document.getElementById('quizPrevBtn');
+const quizNextBtn = document.getElementById('quizNextBtn');
+const quizBackBtn = document.getElementById('quizBackBtn');
+const quizTopicBackBtn = document.getElementById('quizTopicBackBtn');
+
+// Elementos DOM - Histórico
+const viewHistoryBtn = document.getElementById('viewHistoryBtn');
+const historyModal = document.getElementById('historyModal');
+const historyContent = document.getElementById('historyContent');
+const closeHistoryModal = document.getElementById('closeHistoryModal');
+
+// Event Listeners - Seleção de Modo
+document.querySelectorAll('.mode-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        const mode = button.dataset.mode;
+        selectMode(mode);
+    });
+});
+
+viewHistoryBtn.addEventListener('click', showHistory);
+closeHistoryModal.addEventListener('click', () => {
+    historyModal.style.display = 'none';
+});
+
+// Event Listeners - Quiz
+document.querySelectorAll('[data-quiz-topic]').forEach(button => {
+    button.addEventListener('click', () => {
+        const topic = button.dataset.quizTopic;
+        startQuiz(topic);
+    });
+});
+
+quizPrevBtn.addEventListener('click', showPreviousQuestion);
+quizNextBtn.addEventListener('click', showNextQuestion);
+quizBackBtn.addEventListener('click', () => {
+    if (confirm('Deseja sair do simulado? Seu progresso será perdido.')) {
+        backToModeSelection();
+    }
+});
+quizTopicBackBtn.addEventListener('click', () => {
+    quizTopicSelection.style.display = 'none';
+    quizDisciplineSelection.style.display = 'block';
+    selectedTopics = [];
+    currentDiscipline = null;
+});
+
+// Elementos DOM adicionais para novo sistema
+const quizDisciplineSelection = document.getElementById('quizDisciplineSelection');
+const disciplineBackBtn = document.getElementById('disciplineBackBtn');
+const quizTopicsContainer = document.getElementById('quizTopicsContainer');
+const startQuizBtn = document.getElementById('startQuizBtn');
+const quizDisciplineTitle = document.getElementById('quizDisciplineTitle');
+
+// Estado do novo sistema de quiz
+let currentDiscipline = null;
+let selectedTopics = [];
+let selectedQuizDifficulty = 'all';
+
+// Event Listeners - Seleção de Disciplina
+document.querySelectorAll('[data-discipline]').forEach(button => {
+    button.addEventListener('click', () => {
+        const discipline = button.dataset.discipline;
+        selectDiscipline(discipline);
+    });
+});
+
+disciplineBackBtn.addEventListener('click', () => {
+    quizDisciplineSelection.style.display = 'none';
+    modeSelection.style.display = 'block';
+    currentDiscipline = null;
+});
+
+// Event Listeners - Filtro de dificuldade do quiz
+document.querySelectorAll('[data-quiz-difficulty]').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('[data-quiz-difficulty]').forEach(btn =>
+            btn.classList.remove('active')
+        );
+        button.classList.add('active');
+        selectedQuizDifficulty = button.dataset.quizDifficulty;
+        updateQuestionsCounter();
+    });
+});
+
+// Event Listener - Iniciar Quiz
+startQuizBtn.addEventListener('click', () => {
+    if (selectedTopics.length > 0) {
+        startQuizWithTopics();
+    }
+});
+
+// Event Listeners - Seleção Rápida de Temas
+const selectAllTopicsBtn = document.getElementById('selectAllTopicsBtn');
+const deselectAllTopicsBtn = document.getElementById('deselectAllTopicsBtn');
+const questionsCounter = document.getElementById('availableQuestionsCount');
+
+selectAllTopicsBtn.addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('#quizTopicsContainer input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        if (!checkbox.checked) {
+            checkbox.checked = true;
+            selectedTopics.push(checkbox.value);
+        }
+    });
+    updateStartQuizButton();
+    updateQuestionsCounter();
+});
+
+deselectAllTopicsBtn.addEventListener('click', () => {
+    const checkboxes = document.querySelectorAll('#quizTopicsContainer input[type="checkbox"]');
+    checkboxes.forEach(checkbox => {
+        checkbox.checked = false;
+    });
+    selectedTopics = [];
+    updateStartQuizButton();
+    updateQuestionsCounter();
+});
+
+// Função para selecionar disciplina
+function selectDiscipline(discipline) {
+    currentDiscipline = discipline;
+    selectedTopics = [];
+    
+    // Esconder seleção de disciplina
+    quizDisciplineSelection.style.display = 'none';
+    
+    // Mostrar seleção de temas
+    quizTopicSelection.style.display = 'block';
+    quizDisciplineTitle.textContent = `Disciplina: ${discipline}`;
+    
+    // Carregar temas da disciplina
+    loadTopicsForDiscipline(discipline);
+}
+
+// Função para carregar temas de uma disciplina
+function loadTopicsForDiscipline(discipline) {
+    const topics = getAllTopicsForDiscipline(discipline);
+    quizTopicsContainer.innerHTML = '';
+    
+    topics.forEach(topic => {
+        const topicDiv = document.createElement('div');
+        topicDiv.className = 'topic-checkbox-item';
+        
+        const checkbox = document.createElement('input');
+        checkbox.type = 'checkbox';
+        checkbox.id = `topic-${topic}`;
+        checkbox.value = topic;
+        checkbox.addEventListener('change', (e) => {
+            if (e.target.checked) {
+                selectedTopics.push(topic);
+            } else {
+                selectedTopics = selectedTopics.filter(t => t !== topic);
+            }
+            updateStartQuizButton();
+            updateQuestionsCounter();
+        });
+        
+        const label = document.createElement('label');
+        label.htmlFor = `topic-${topic}`;
+        label.textContent = topic;
+        
+        topicDiv.appendChild(checkbox);
+        topicDiv.appendChild(label);
+        quizTopicsContainer.appendChild(topicDiv);
+    });
+    
+    updateQuestionsCounter();
+}
+
+// Função para atualizar contador de questões disponíveis
+function updateQuestionsCounter() {
+    if (selectedTopics.length === 0) {
+        questionsCounter.textContent = '0';
+        return;
+    }
+    
+    let allQuestions = getQuestionsByTopics(currentDiscipline, selectedTopics);
+    
+    if (selectedQuizDifficulty !== 'all') {
+        allQuestions = getQuestionsByDifficulty(allQuestions, selectedQuizDifficulty);
+    }
+    
+    questionsCounter.textContent = allQuestions.length;
+}
+
+// Função para atualizar botão de iniciar quiz
+function updateStartQuizButton() {
+    startQuizBtn.disabled = selectedTopics.length === 0;
+    if (selectedTopics.length > 0) {
+        startQuizBtn.textContent = `Iniciar Simulado (${selectedTopics.length} ${selectedTopics.length === 1 ? 'tema' : 'temas'})`;
+    } else {
+        startQuizBtn.textContent = 'Selecione pelo menos um tema';
+    }
+}
+
+// Função para iniciar quiz com múltiplos temas
+function startQuizWithTopics() {
+    quizStartTime = new Date();
+    
+    // Obter questões dos temas selecionados
+    let allQuestions = getQuestionsByTopics(currentDiscipline, selectedTopics);
+    
+    // Filtrar por dificuldade se necessário
+    if (selectedQuizDifficulty !== 'all') {
+        allQuestions = getQuestionsByDifficulty(allQuestions, selectedQuizDifficulty);
+    }
+    
+    // Verificar se há questões suficientes
+    if (allQuestions.length === 0) {
+        alert('Não há questões disponíveis para os temas e dificuldade selecionados.');
+        return;
+    }
+    
+    // Embaralhar e selecionar 20 questões
+    quizQuestions = shuffleArray([...allQuestions]).slice(0, Math.min(QUESTIONS_PER_QUIZ, allQuestions.length));
+    
+    // Embaralhar as opções de cada questão
+    quizQuestions = quizQuestions.map(q => ({
+        ...q,
+        options: shuffleArray([...q.options])
+    }));
+    
+    currentQuestionIndex = 0;
+    quizAnswers = new Array(quizQuestions.length).fill(null);
+    
+    // Mostrar container do quiz
+    quizTopicSelection.style.display = 'none';
+    quizContainer.style.display = 'block';
+    
+    // Atualizar título
+    quizTopicTitle.textContent = `Simulado: ${currentDiscipline}`;
+    totalQuestionsSpan.textContent = quizQuestions.length;
+    
+    // Mostrar primeira questão
+    showQuestion();
+}
 
 // Event Listeners para filtros de dificuldade
 filterButtons.forEach(button => {
@@ -186,10 +441,10 @@ function showGeneralReport() {
         </div>
         
         <div style="margin-top: 20px; padding: 15px; background: #fff3cd; border-radius: 8px; border-left: 4px solid #f57c00;">
-            <p style="margin: 0 0 10px 0; font-weight: bold; color: #856404;">📱 Dica para tirar print no celular:</p>
+            <p style="margin: 0 0 10px 0; font-weight: bold; color: #856404;">Dica para tirar print no celular:</p>
             <p style="margin: 0 0 15px 0; color: #856404; font-size: 14px;">Role a tela para ver todo o relatório, depois tire um print (screenshot) da tela para salvar o relatório completo.</p>
             <button onclick="exportReport()" style="width: 100%; padding: 12px; background: #2e7d32; color: white; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; font-size: 16px;">
-                📥 Exportar Relatório (TXT)
+                Exportar Relatório (TXT)
             </button>
         </div>
     `;
@@ -216,6 +471,408 @@ function saveToGeneralHistory(card, response) {
     
     localStorage.setItem('allCardHistory', JSON.stringify(allHistory));
 }
+
+// ============================================
+// FUNÇÕES DO MODO QUIZ
+// ============================================
+
+function selectMode(mode) {
+    currentMode = mode;
+    modeSelection.style.display = 'none';
+    
+    if (mode === 'flashcard') {
+        topicSelection.style.display = 'block';
+        progressContainer.style.display = 'block';
+    } else if (mode === 'quiz') {
+        quizDisciplineSelection.style.display = 'block';
+    }
+}
+
+function backToModeSelection() {
+    // Esconder todos os containers
+    topicSelection.style.display = 'none';
+    flashcardContainer.style.display = 'none';
+    statisticsDiv.style.display = 'none';
+    quizDisciplineSelection.style.display = 'none';
+    quizTopicSelection.style.display = 'none';
+    quizContainer.style.display = 'none';
+    progressContainer.style.display = 'none';
+    
+    // Mostrar seleção de modo
+    modeSelection.style.display = 'block';
+    
+    // Resetar estados
+    currentMode = null;
+    currentTopic = null;
+    currentCards = [];
+    currentIndex = 0;
+    currentDiscipline = null;
+    selectedTopics = [];
+    quizQuestions = [];
+    currentQuestionIndex = 0;
+    quizAnswers = [];
+    resetStatistics();
+}
+
+function startQuiz(topic) {
+    quizTopic = topic;
+    quizStartTime = new Date();
+    
+    // Filtrar questões por tópico do banco de questões dedicado
+    let allQuestions = topic === 'Geral'
+        ? quizQuestionsData
+        : quizQuestionsData.filter(q => q.topic === topic);
+    
+    // Embaralhar e selecionar 10 questões
+    quizQuestions = shuffleArray([...allQuestions]).slice(0, Math.min(10, allQuestions.length));
+    
+    // Embaralhar as opções de cada questão
+    quizQuestions = quizQuestions.map(q => ({
+        ...q,
+        options: shuffleArray([...q.options])
+    }));
+    
+    currentQuestionIndex = 0;
+    quizAnswers = new Array(quizQuestions.length).fill(null);
+    
+    // Mostrar container do quiz
+    quizTopicSelection.style.display = 'none';
+    quizContainer.style.display = 'block';
+    
+    // Atualizar título
+    quizTopicTitle.textContent = `Simulado: ${topic}`;
+    totalQuestionsSpan.textContent = quizQuestions.length;
+    
+    // Mostrar primeira questão
+    showQuestion();
+}
+
+function shuffleArray(array) {
+    const newArray = [...array];
+    for (let i = newArray.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [newArray[i], newArray[j]] = [newArray[j], newArray[i]];
+    }
+    return newArray;
+}
+
+function showQuestion() {
+    const question = quizQuestions[currentQuestionIndex];
+    
+    // Atualizar contador
+    currentQuestionSpan.textContent = currentQuestionIndex + 1;
+    
+    // Atualizar pergunta
+    questionText.textContent = question.question;
+    
+    // Criar opções
+    quizOptions.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+    
+    question.options.forEach((option, index) => {
+        const optionDiv = document.createElement('div');
+        optionDiv.className = 'quiz-option';
+        optionDiv.dataset.letter = letters[index];
+        optionDiv.dataset.index = index;
+        optionDiv.textContent = option.text;
+        
+        // Marcar se já foi respondida
+        if (quizAnswers[currentQuestionIndex] === index) {
+            optionDiv.classList.add('selected');
+        }
+        
+        optionDiv.addEventListener('click', () => selectOption(index));
+        quizOptions.appendChild(optionDiv);
+    });
+    
+    // Atualizar botões de navegação
+    quizPrevBtn.disabled = currentQuestionIndex === 0;
+    
+    if (currentQuestionIndex === quizQuestions.length - 1) {
+        quizNextBtn.textContent = 'Finalizar';
+        quizNextBtn.classList.add('primary');
+    } else {
+        quizNextBtn.textContent = 'Próxima';
+    }
+}
+
+function selectOption(index) {
+    // Salvar resposta
+    quizAnswers[currentQuestionIndex] = index;
+    
+    // Atualizar visual
+    document.querySelectorAll('.quiz-option').forEach((opt, i) => {
+        opt.classList.toggle('selected', i === index);
+    });
+}
+
+function showPreviousQuestion() {
+    if (currentQuestionIndex > 0) {
+        currentQuestionIndex--;
+        showQuestion();
+    }
+}
+
+function showNextQuestion() {
+    if (currentQuestionIndex < quizQuestions.length - 1) {
+        currentQuestionIndex++;
+        showQuestion();
+    } else {
+        // Finalizar quiz
+        finishQuiz();
+    }
+}
+
+function finishQuiz() {
+    const endTime = new Date();
+    const duration = Math.round((endTime - quizStartTime) / 1000); // em segundos
+    
+    // Calcular resultados gerais
+    let correct = 0;
+    let incorrect = 0;
+    let skipped = 0;
+    
+    // Calcular resultados por tema
+    const resultsByTopic = {};
+    
+    quizQuestions.forEach((q, i) => {
+        const answer = quizAnswers[i];
+        const topic = q.topic;
+        
+        // Inicializar estatísticas do tema se necessário
+        if (!resultsByTopic[topic]) {
+            resultsByTopic[topic] = { correct: 0, incorrect: 0, skipped: 0, total: 0 };
+        }
+        
+        resultsByTopic[topic].total++;
+        
+        if (answer === null) {
+            skipped++;
+            resultsByTopic[topic].skipped++;
+        } else if (q.options[answer].correct) {
+            correct++;
+            resultsByTopic[topic].correct++;
+        } else {
+            incorrect++;
+            resultsByTopic[topic].incorrect++;
+        }
+    });
+    
+    const score = Math.round((correct / quizQuestions.length) * 100);
+    
+    // Salvar no histórico
+    saveQuizAttempt({
+        discipline: currentDiscipline,
+        topics: selectedTopics,
+        date: endTime.toISOString(),
+        score: score,
+        correct: correct,
+        incorrect: incorrect,
+        skipped: skipped,
+        total: quizQuestions.length,
+        duration: duration,
+        resultsByTopic: resultsByTopic,
+        difficulty: selectedQuizDifficulty
+    });
+    
+    // Mostrar resultados
+    showQuizResults(score, correct, incorrect, skipped, duration, resultsByTopic);
+}
+
+function saveQuizAttempt(attempt) {
+    const history = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+    history.push(attempt);
+    localStorage.setItem('quizHistory', JSON.stringify(history));
+}
+
+function showQuizResults(score, correct, incorrect, skipped, duration, resultsByTopic) {
+    const minutes = Math.floor(duration / 60);
+    const seconds = duration % 60;
+    
+    let performance = '';
+    let performanceColor = '';
+    if (score >= 80) {
+        performance = 'Excelente';
+        performanceColor = '#2e7d32';
+    } else if (score >= 60) {
+        performance = 'Bom';
+        performanceColor = '#f57c00';
+    } else {
+        performance = 'Precisa Melhorar';
+        performanceColor = '#c62828';
+    }
+    
+    // Gerar relatório por tema
+    let topicReportHTML = '';
+    if (resultsByTopic && Object.keys(resultsByTopic).length > 1) {
+        topicReportHTML = `
+            <div class="report-section" style="margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 12px;">
+                <h3 style="margin-top: 0; color: #2e7d32;">Desempenho por Tema</h3>
+                ${Object.entries(resultsByTopic).map(([topic, stats]) => {
+                    const topicScore = Math.round((stats.correct / stats.total) * 100);
+                    const topicColor = topicScore >= 70 ? '#2e7d32' : topicScore >= 50 ? '#f57c00' : '#c62828';
+                    return `
+                        <div style="margin-bottom: 15px; padding: 15px; background: white; border-radius: 8px; border-left: 4px solid ${topicColor};">
+                            <div style="font-weight: bold; margin-bottom: 8px;">${topic}</div>
+                            <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                <span>Acertos: ${stats.correct}/${stats.total}</span>
+                                <span style="color: ${topicColor}; font-weight: bold;">${topicScore}%</span>
+                            </div>
+                        </div>
+                    `;
+                }).join('')}
+            </div>
+        `;
+    }
+    
+    const html = `
+        <div class="quiz-results">
+            <h2>Simulado Concluído</h2>
+            <div style="margin-bottom: 15px;">
+                <div style="font-size: 0.9rem; color: #666;">Disciplina: ${currentDiscipline}</div>
+                <div style="font-size: 0.9rem; color: #666;">Temas: ${selectedTopics.join(', ')}</div>
+            </div>
+            <div class="quiz-score">${score}%</div>
+            <div style="font-size: 1.2rem; color: ${performanceColor}; margin-bottom: 20px; font-weight: bold;">
+                ${performance}
+            </div>
+            
+            <div class="quiz-performance">
+                <div class="performance-item">
+                    <div class="performance-label">Corretas</div>
+                    <div class="performance-value correct">${correct}</div>
+                </div>
+                <div class="performance-item">
+                    <div class="performance-label">Incorretas</div>
+                    <div class="performance-value incorrect">${incorrect}</div>
+                </div>
+                <div class="performance-item">
+                    <div class="performance-label">Não Respondidas</div>
+                    <div class="performance-value skipped">${skipped}</div>
+                </div>
+            </div>
+            
+            <div class="report-section">
+                <div class="report-item">
+                    <span class="report-item-label">Tempo Total:</span>
+                    <span class="report-item-value">${minutes}min ${seconds}s</span>
+                </div>
+                <div class="report-item">
+                    <span class="report-item-label">Data:</span>
+                    <span class="report-item-value">${new Date().toLocaleString('pt-BR')}</span>
+                </div>
+            </div>
+            
+            ${topicReportHTML}
+            
+            <button onclick="backToModeSelection()" class="report-btn" style="margin-top: 20px;">
+                Voltar ao Início
+            </button>
+        </div>
+    `;
+    
+    quizContainer.innerHTML = html;
+}
+
+function showHistory() {
+    const flashcardHistory = JSON.parse(localStorage.getItem('allCardHistory') || '[]');
+    const quizHistory = JSON.parse(localStorage.getItem('quizHistory') || '[]');
+    
+    if (flashcardHistory.length === 0 && quizHistory.length === 0) {
+        historyContent.innerHTML = `
+            <div class="empty-history">
+                <div class="empty-history-icon">📊</div>
+                <p>Nenhuma tentativa registrada ainda.</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Comece estudando para ver seu histórico aqui!</p>
+            </div>
+        `;
+    } else {
+        let html = '<h3>Histórico de Simulados</h3>';
+        
+        if (quizHistory.length > 0) {
+            html += `
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Data</th>
+                            <th>Disciplina</th>
+                            <th>Temas</th>
+                            <th>Nota</th>
+                            <th>Acertos</th>
+                            <th>Tempo</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+            `;
+            
+            // Ordenar por data (mais recente primeiro)
+            const sortedQuiz = [...quizHistory].sort((a, b) =>
+                new Date(b.date) - new Date(a.date)
+            );
+            
+            sortedQuiz.forEach(attempt => {
+                const date = new Date(attempt.date).toLocaleString('pt-BR', {
+                    day: '2-digit',
+                    month: '2-digit',
+                    year: 'numeric',
+                    hour: '2-digit',
+                    minute: '2-digit'
+                });
+                
+                const minutes = Math.floor(attempt.duration / 60);
+                const seconds = attempt.duration % 60;
+                
+                let badgeClass = 'needs-improvement';
+                if (attempt.score >= 80) badgeClass = 'excellent';
+                else if (attempt.score >= 60) badgeClass = 'good';
+                
+                // Suporte para formato antigo (topic) e novo (discipline + topics)
+                const discipline = attempt.discipline || 'Anatomia';
+                const topics = attempt.topics ? attempt.topics.join(', ') : (attempt.topic || 'Geral');
+                
+                html += `
+                    <tr>
+                        <td>${date}</td>
+                        <td>${discipline}</td>
+                        <td style="max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${topics}">${topics}</td>
+                        <td><span class="score-badge ${badgeClass}">${attempt.score}%</span></td>
+                        <td>${attempt.correct}/${attempt.total}</td>
+                        <td>${minutes}:${seconds.toString().padStart(2, '0')}</td>
+                    </tr>
+                `;
+            });
+            
+            html += '</tbody></table>';
+            
+            // Estatísticas gerais
+            const avgScore = Math.round(
+                quizHistory.reduce((sum, a) => sum + a.score, 0) / quizHistory.length
+            );
+            const totalAttempts = quizHistory.length;
+            
+            html += `
+                <div class="report-section" style="margin-top: 25px;">
+                    <h3>Estatísticas Gerais</h3>
+                    <div class="report-item">
+                        <span class="report-item-label">Total de Tentativas:</span>
+                        <span class="report-item-value">${totalAttempts}</span>
+                    </div>
+                    <div class="report-item">
+                        <span class="report-item-label">Média Geral:</span>
+                        <span class="report-item-value">${avgScore}%</span>
+                    </div>
+                </div>
+            `;
+        } else {
+            html += '<p style="text-align: center; color: #999; padding: 20px;">Nenhum simulado realizado ainda.</p>';
+        }
+        
+        historyContent.innerHTML = html;
+    }
+    
+    historyModal.style.display = 'flex';
+}
+
 nextBtn.addEventListener('click', showNextCard);
 shuffleBtn.addEventListener('click', shuffleCards);
 backBtn.addEventListener('click', backToTopics);
@@ -669,6 +1326,7 @@ function backToTopics() {
     flashcardContainer.style.display = 'none';
     statisticsDiv.style.display = 'none';
     topicSelection.style.display = 'block';
+    progressContainer.style.display = 'block';
     
     currentTopic = null;
     currentCards = [];
@@ -754,41 +1412,16 @@ window.addEventListener('beforeunload', (e) => {
     }
 });
 
-// Adicionar informações de atalhos de teclado
-console.log(`
-Atalhos de Teclado:
-← → : Navegar entre cards
-Espaço: Virar card
-1: Marcar como "Sei"
-2: Marcar como "Revisar"
-3: Marcar como "Não Sei"
-R: Ver relatório detalhado
-ESC: Fechar modal
-`);
-
-
-
 // Verificar e solicitar nome do usuário ao carregar
 window.addEventListener('DOMContentLoaded', () => {
     if (!userName) {
-        const name = prompt('Olá! Para começar, digite seu nome:');
+        const name = prompt('Para começar, digite seu nome:');
         if (name && name.trim()) {
             userName = name.trim();
             localStorage.setItem('userName', userName);
-            updateWelcomeMessage();
         }
-    } else {
-        updateWelcomeMessage();
     }
 });
-
-// Atualizar mensagem de boas-vindas
-function updateWelcomeMessage() {
-    const welcomeMsg = document.getElementById('welcomeMessage');
-    if (welcomeMsg && userName) {
-        welcomeMsg.textContent = `Olá, ${userName}! Pronto para estudar?`;
-    }
-}
 
 // Função para exportar relatório
 function exportReport() {
@@ -831,7 +1464,7 @@ function generateReportText() {
     });
     
     text += `\n${'-'.repeat(60)}\n`;
-    text += `Continue estudando! Bons estudos, ${userName}!\n`;
+    text += `Relatório gerado automaticamente pelo Sistema de Estudo de Anatomia\n`;
     
     return text;
 }
