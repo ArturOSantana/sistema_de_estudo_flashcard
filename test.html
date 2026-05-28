@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Teste Diagnóstico</title>
+</head>
+<body>
+    <h1>Teste de Botões</h1>
+    <button id="test-btn">Clique Aqui</button>
+    <div id="output"></div>
+    
+    <script>
+        console.log('Script carregado');
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('DOM carregado');
+            const btn = document.getElementById('test-btn');
+            console.log('Botão encontrado:', btn);
+            if (btn) {
+                btn.addEventListener('click', function() {
+                    console.log('Botão clicado!');
+                    document.getElementById('output').textContent = 'FUNCIONOU!';
+                });
+            }
+        });
+    </script>
+</body>
+</html>

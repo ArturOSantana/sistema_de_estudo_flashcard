@@ -1,10 +1,4 @@
-// Flashcards baseados no conteúdo real dos PDFs de Anatomia
 const flashcardsData = [
-    // ============================================
-    // SISTEMA ESQUELÉTICO - PDF 1 (37 slides)
-    // ============================================
-    
-    // Conceitos Básicos do Tecido Ósseo
     {
         question: "Os ossos são vivos ou mortos?",
         answer: "Os ossos são VIVOS! Eles são dinâmicos, respondem a estímulos, se regeneram e possuem células ativas (osteoblastos, osteócitos, osteoclastos).",
@@ -29,16 +23,12 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Periósteo
     {
         question: "O que é o periósteo e quais são suas 4 características principais?",
         answer: "Periósteo é a camada que cobre a parte externa do osso (exceto superfícies articulares):\n1) Contém nervos (dor)\n2) Contém vasos sanguíneos (nutrição)\n3) Possui osteoblastos na camada interna\n4) Responsável pela manutenção em adultos e crescimento em crianças",
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Classificação dos Ossos
     {
         question: "Quais são os 6 tipos de classificação dos ossos?",
         answer: "1) Longo\n2) Curto\n3) Laminar ou Plano\n4) Irregular\n5) Pneumático\n6) Sesamóide",
@@ -51,8 +41,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Nutrição e Vascularização
     {
         question: "Como os ossos recebem nutrientes e oxigênio?",
         answer: "Através dos capilares sanguíneos que estão dentro dos canalículos ósseos. O sistema de canais de Havers e Volkmann permite a circulação sanguínea pelo osso.",
@@ -65,8 +53,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Células Ósseas
     {
         question: "Quais são as 3 principais células ósseas e suas funções?",
         answer: "1) OSTEOBLASTOS: na superfície, fazem síntese orgânica da matriz (ex: colágeno)\n2) OSTEÓCITOS: interior da matriz, são osteoblastos amadurecidos\n3) OSTEOCLASTOS: células gigantes multinucleadas, fazem remodelação/reabsorção óssea",
@@ -79,8 +65,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Divisão do Esqueleto
     {
         question: "Quantos ossos tem o corpo humano adulto e como se dividem?",
         answer: "Total de 206 ossos divididos em:\n- ESQUELETO AXIAL: 80 ossos (eixo central)\n- ESQUELETO APENDICULAR: 126 ossos (membros)",
@@ -99,8 +83,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Membros Superiores
     {
         question: "Quais são os ossos do membro superior e cintura escapular?",
         answer: "CINTURA: Clavícula, Escápula\nBRAÇO: Úmero\nANTEBRAÇO: Rádio, Ulna\nMÃO: Carpo (8), Metacarpo (5), Falanges (14)",
@@ -113,8 +95,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 3
     },
-    
-    // Membros Inferiores
     {
         question: "Quais são os ossos do membro inferior e cintura pélvica?",
         answer: "PELVE: Íleo, Púbis, Ísquio\nCOXA: Fêmur\nJOELHO: Patela\nPERNA: Tíbia, Fíbula\nPÉ: Tarsais (7), Metatarsais (5), Falanges (14)",
@@ -127,16 +107,12 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 3
     },
-    
-    // Caixa Torácica
     {
         question: "Como se classificam as costelas na caixa torácica?",
         answer: "- Pares 1-7: Costelas VERDADEIRAS (ligam diretamente ao esterno)\n- Pares 8-12: Costelas FALSAS (2 últimos pares são flutuantes)\nEsterno: Manúbrio, Corpo, Processo Xifoide",
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Coluna Vertebral
     {
         question: "Quantas vértebras tem cada região da coluna vertebral?",
         answer: "CERVICAL: C1-C7 (7 vértebras)\nTORÁCICA: T1-T12 (12 vértebras)\nLOMBAR: L1-L5 (5 vértebras)\nSACRO: 1 (fusionado)\nCÓCCIX: 1 (fusionado)",
@@ -155,8 +131,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 3
     },
-    
-    // Medula Óssea
     {
         question: "O que é medula óssea e onde se localiza?",
         answer: "É uma substância de consistência líquido-gelatinosa (tutano) presente no interior do canal medular de ossos longos e nas cavidades dos ossos esponjosos. Produz as células sanguíneas.",
@@ -169,8 +143,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Crânio
     {
         question: "Quantos ossos tem o crânio e como se dividem?",
         answer: "Total de 22 ossos:\nNEUROCRÂNIO: 8 ossos (protege o cérebro)\nVICEROCRÂNIO: 14 ossos (face)\n*Ossos da audição (martelo, bigorna, estribo) não constam nessa contagem",
@@ -189,8 +161,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 3
     },
-    
-    // Ossos Especiais
     {
         question: "O que são ossos pneumáticos e quais são eles?",
         answer: "São ossos que contêm cavidades preenchidas por ar, chamadas SEIOS PARANASAIS, revestidas por mucosa e conectadas ao sistema respiratório. Exemplos: Frontal, Etmoide, Esfenoide, Maxilar",
@@ -203,8 +173,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // Funções e Regeneração
     {
         question: "Quais são as 5 principais funções do sistema esquelético?",
         answer: "1) SUSTENTAÇÃO: auxilia na sustentação do corpo\n2) PROTEÇÃO: caixa torácica, vértebras, crânio\n3) LOCOMOÇÃO: junto com músculos movimentam o corpo\n4) ARMAZENAMENTO DE ÍONS: mantém níveis de cálcio\n5) PRODUÇÃO DE CÉLULAS SANGUÍNEAS: medula óssea",
@@ -217,12 +185,6 @@ const flashcardsData = [
         topic: "Sistema Esquelético",
         difficulty: 2
     },
-    
-    // ============================================
-    // SENSAÇÃO E PERCEPÇÃO - PDF 2 (15 slides)
-    // ============================================
-    
-    // Conceitos Fundamentais
     {
         question: "Qual a diferença entre Sensação e Percepção?",
         answer: "SENSAÇÃO: processo pelo qual receptores sensoriais e sistema nervoso recebem e representam energias de estímulos do ambiente (estímulos captados pelos sentidos)\nPERCEPÇÃO: processo de organização e interpretação das informações sensoriais, habilitando reconhecer objetos e eventos significativos (interpretação através das vivências)",
@@ -241,8 +203,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Percepção do Tempo e Dor
     {
         question: "Quais são os tipos de percepção do tempo?",
         answer: "FENÔMENOS CÍCLICOS: pulsações do coração, ritmo da respiração, ciclo sono-vigília, surgimento da fome\nTEMPO CRONOLÓGICO: medição objetiva do tempo (relógio)\nTEMPO KAIRÓS: tempo subjetivo, qualitativo, momento oportuno",
@@ -255,16 +215,12 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Fatores que Influenciam a Percepção
     {
         question: "Quais são os 6 fatores internos que influenciam a percepção?",
         answer: "1) TRAÇOS DE PERSONALIDADE: características próprias\n2) HISTÓRIA DE VIDA: condições impostas ao longo da vida\n3) ESTADO EMOCIONAL: momento atual influi nas percepções\n4) ACUIDADE DOS SENTIDOS: perda de um sentido desenvolve outros\n5) CULTURA E MEIO: conhecimento específico em áreas\n6) CAMPO VISUAL: percebemos apenas objetos no campo visual",
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Distorções na Percepção
     {
         question: "O que é Percepção Seletiva?",
         answer: "É quando interpretamos de maneira seletiva o estímulo a partir de nossos interesses, motivações e experiências pessoais. Filtramos a realidade baseado no que é relevante para nós.",
@@ -295,16 +251,12 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Consequências das Distorções
     {
         question: "Quais são as possíveis consequências das distorções perceptivas?",
         answer: "- Atrapalha o modo como interagimos com outros e com o ambiente\n- Pode levar a situações de risco\n- Dificuldades na capacidade de tomada de decisão\n- Desenvolvimento de fobias\n- Impactos negativos na socialização\n- Prejuízos nos processos cognitivos",
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Transtornos Perceptivos
     {
         question: "O que é Dismorfia Corporal?",
         answer: "É uma insatisfação com a imagem corporal onde a pessoa enxerga defeitos no corpo que não existem ou são mínimos. Apenas ela percebe esses 'defeitos', há uma distorção da percepção da própria imagem.",
@@ -323,8 +275,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Tópicos de Pesquisa
     {
         question: "O que é Agnosia?",
         answer: "É a incapacidade de reconhecer ou identificar objetos, pessoas, sons, formas ou cheiros, apesar dos sentidos estarem funcionando normalmente. O problema está no processamento cerebral da informação sensorial, não nos órgãos sensoriais.",
@@ -337,12 +287,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 3
     },
-    
-    // ============================================
-    // SENSAÇÃO E PERCEPÇÃO - PDF 3 (Continuação - 41 páginas)
-    // ============================================
-    
-    // Teoria da Gestalt e Boa Forma
     {
         question: "O que é a 'boa forma' na Teoria da Gestalt?",
         answer: "Para alcançar a boa forma, os elementos percebidos devem ter: EQUILÍBRIO, SIMETRIA, ESTABILIDADE e SIMPLICIDADE. O elemento deve ser apresentado em aspectos básicos que permitam sua decodificação (percepção clara).",
@@ -361,8 +305,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Campo Psicológico e Princípios da Gestalt
     {
         question: "O que é o campo psicológico na Teoria da Gestalt?",
         answer: "É um campo de força que nos leva a procurar a boa forma. Funciona como um campo eletromagnético (atração/repulsão). Tem uma tendência que garante a busca da melhor forma possível em situações não estruturadas.",
@@ -387,8 +329,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Os Sentidos Humanos
     {
         question: "Quais são os 7 sentidos humanos?",
         answer: "1) Visão\n2) Audição\n3) Olfato\n4) Paladar\n5) Tato\n6) VESTIBULAR (equilíbrio)\n7) PROPRIOCEPTIVO (consciência corporal)",
@@ -437,8 +377,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Sensação - Processo Fisiológico
     {
         question: "O que é sensação como processo fisiológico?",
         answer: "É o processo pelo qual receptores sensoriais e sistema nervoso recebem e representam energias de estímulos do ambiente. Informações recebidas pelos órgãos dos sentidos - como respondem aos estímulos externos e como essas respostas são transmitidas ao cérebro.",
@@ -475,8 +413,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // Percepção - Processo Psicológico
     {
         question: "Quais fatores psicológicos influenciam a percepção?",
         answer: "- Experiências e vivências\n- Motivação (expectativa)\n- Relações sociais\n- Ambiente (contexto)\n- Memórias\n- Atenção (estado de alerta)\n*A percepção é o processamento, organização e interpretação das informações sensoriais",
@@ -495,12 +431,6 @@ const flashcardsData = [
         topic: "Sensação e Percepção",
         difficulty: 2
     },
-    
-    // ============================================
-    // TECIDOS E SISTEMA TEGUMENTAR - PDF 4 (38 páginas)
-    // ============================================
-    
-    // Tipos de Tecidos
     {
         question: "Quais são os 5 principais tipos de tecidos do corpo humano?",
         answer: "1) EPITELIAL: recobre superfícies, reveste cavidades e forma glândulas\n2) CONJUNTIVO: protege, sustenta, une órgãos, armazena energia, imunidade\n3) MUSCULAR: força e movimento\n4) NERVOSO: detecta mudanças, impulsos nervosos\n5) ÓSSEO: estrutura, armazenamento, fabricação de células sanguíneas",
@@ -513,8 +443,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 1
     },
-    
-    // Sistema Tegumentar - Conceitos Gerais
     {
         question: "Qual é o maior órgão do corpo humano e suas dimensões?",
         answer: "A PELE é o maior órgão do corpo humano:\n- Aproximadamente 2m² de área\n- 15% do peso corporal\n- É um tecido epitelial que reveste as superfícies do corpo",
@@ -527,8 +455,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 1
     },
-    
-    // Epiderme - Camadas
     {
         question: "Quais são as 5 camadas da epiderme (da mais profunda para a mais superficial)?",
         answer: "1) BASAL/GERMINATIVA: mais profunda, renovação celular\n2) ESPINHOSA: 5-10 camadas, células com projeções\n3) GRANULOSA: 3-5 camadas, grânulos de queratina\n4) LÚCIDA: células translúcidas (só em pele espessa)\n5) CÓRNEA: mais externa, células mortas descamando",
@@ -565,8 +491,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Células da Epiderme
     {
         question: "Quais são os 4 tipos de células da epiderme e suas funções?",
         answer: "1) QUERATINÓCITOS (95%): produzem queratina\n2) MELANÓCITOS: produzem melanina (pigmento/cor da pele)\n3) CÉLULAS DE MERKEL: sensação do tato (região profunda)\n4) CÉLULAS DE LANGERHANS: proteção (fagocitose e ativação de linfócitos T)",
@@ -591,8 +515,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Derme
     {
         question: "Quais são as 2 camadas da derme?",
         answer: "1) CAMADA PAPILAR: superior, tecido conjuntivo frouxo, com papilas que comunicam com epiderme, contém capilares, fibras elásticas e colágeno\n2) CAMADA RETICULAR: profunda, tecido conjuntivo denso, grande resistência e elasticidade, contém vasos, nervos, colágeno",
@@ -611,16 +533,12 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Terminações Nervosas
     {
         question: "Quais são os tipos de terminações nervosas na pele?",
         answer: "LIVRES: sensações mecânicas, térmicas e de dor\nENCAPSULADAS:\n- Paccini/Vater (profundo): pressão e vibração\n- Meissner (superficial): tato\n- Krause: frio, mucosas\n- Ruffini: calor",
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Hipoderme
     {
         question: "O que é a hipoderme e suas características?",
         answer: "Também chamada TELA SUBCUTÂNEA:\n- Tecido adiposo (adipócitos)\n- Vasos sanguíneos e raízes nervosas\n- Colágeno dá sustentação aos adipócitos\n- CONECTA a derme com a fáscia muscular",
@@ -633,8 +551,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Anexos da Pele - Pelos
     {
         question: "Quais são os anexos da pele?",
         answer: "1) PELOS\n2) GLÂNDULAS (sebáceas, sudoríparas, ceruminosas, mamárias)\n3) UNHAS",
@@ -647,8 +563,6 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Glândulas
     {
         question: "O que são glândulas sebáceas e suas funções?",
         answer: "- Associadas ao FOLÍCULO PILOSO\n- Produzem SEBO que cobre os pelos\n- Evitam que pelos sejam frágeis e quebradiços\n- Impedem evaporação excessiva de água\n- Mantêm pele macia e flexível\n- INIBEM crescimento bacteriano",
@@ -673,36 +587,24 @@ const flashcardsData = [
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Unhas
     {
         question: "O que são unhas e suas funções?",
         answer: "Formadas por proteínas de QUERATINA rígida e transparente (lâminas queratinizadas).\nFUNÇÕES:\n- Manipulação de pequenos objetos\n- Auxilia movimentos finos\n- Protege a falange distal",
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Tipos de Receptores
     {
         question: "Quais são os 5 tipos de receptores sensoriais e suas funções?",
         answer: "1) MECANORRECEPTORES: compressão/estiramento\n2) TERMORRECEPTORES: alterações de temperatura (frio/calor)\n3) NOCICEPTORES: detectam danos nos tecidos (dor)\n4) ELETROMAGNÉTICOS: luz na retina\n5) QUIMIORRECEPTORES: gosto, cheiro, O2, CO2, osmolaridade",
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // Funções do Sistema Tegumentar
     {
         question: "Quais são as 7 principais funções do sistema tegumentar?",
         answer: "1) INTEGRIDADE: proteção, resistência e barreira\n2) REVESTIMENTO do corpo\n3) TERMORREGULAÇÃO: sudorese, vasoconstrição/vasodilatação\n4) ABSORÇÃO UV: melanina\n5) DETECÇÃO SENSORIAL: corpúsculos táteis\n6) EXCREÇÃO: produz vitamina D, suor e sebo\n7) IMUNOLÓGICO: células de Langerhans",
         topic: "Tecidos e Sistema Tegumentar",
         difficulty: 2
     },
-    
-    // ============================================
-    // CONCEITOS ANATÔMICOS BÁSICOS - PDF 5 (29 páginas)
-    // ============================================
-    
-    // Definição e Terminologia
     {
         question: "O que significa a palavra Anatomia?",
         answer: "Do latim 'Dissecare': DIS (separadamente) + SECARE (cortar). É a ciência que estuda a ESTRUTURA e FORMA do corpo através da dissecação.",
@@ -715,8 +617,6 @@ const flashcardsData = [
         topic: "Conceitos Anatômicos",
         difficulty: 1
     },
-    
-    // Variações Anatômicas
     {
         question: "O que é variação anatômica?",
         answer: "É a diferença na ESTRUTURA que NÃO altera a FUNÇÃO. Ocorre devido a: idade, sexo, etnia, biotipo e evolução. Deve ser considerada no exame físico, diagnóstico e tratamento.",
@@ -735,16 +635,12 @@ const flashcardsData = [
         topic: "Conceitos Anatômicos",
         difficulty: 2
     },
-    
-    // Posição Anatômica
     {
         question: "Descreva a posição anatômica padrão.",
         answer: "- Posição ereta\n- Face voltada para frente\n- Olhar dirigido para horizonte\n- Membros superiores pendentes ao longo do corpo\n- Palma da mão voltada para frente\n- Membros inferiores unidos\n- Pontas dos pés dirigidas para frente",
         topic: "Conceitos Anatômicos",
         difficulty: 1
     },
-    
-    // Termos de Posição e Direção
     {
         question: "Explique os termos: médio, mediana, medial e lateral.",
         answer: "MÉDIO: ao meio de duas estruturas (ex: falange média)\nMEDIANA: está no plano mediano (ex: boca, nariz)\nMEDIAL: mais próximo ao plano mediano (ex: olhos)\nLATERAL: mais distante do plano mediano (ex: orelhas)\nINTERMÉDIA: entre medial e lateral",
@@ -769,40 +665,30 @@ const flashcardsData = [
         topic: "Conceitos Anatômicos",
         difficulty: 2
     },
-    
-    // Segmentos do Corpo
     {
         question: "Quais são os principais segmentos do corpo humano?",
         answer: "1) CABEÇA: região facial e craniana (orbital, nasal, oral, auricular)\n2) PESCOÇO: sustenta e movimenta cabeça, liga ao tórax\n3) TRONCO: tórax, abdome, região pélvica/períneo\n4) MEMBROS: superiores (braços) e inferiores (pernas)",
         topic: "Conceitos Anatômicos",
         difficulty: 1
     },
-    
-    // Planos de Secção
     {
         question: "Quais são os 3 planos de secção do corpo e seus eixos?",
         answer: "1) SAGITAL/MEDIANO: divide em direita e esquerda (eixo látero-lateral)\n2) FRONTAL/CORONAL: divide em anterior e posterior (eixo ântero-posterior)\n3) TRANSVERSAL: divide em superior e inferior (eixo longitudinal/crânio-caudal)",
         topic: "Conceitos Anatômicos",
         difficulty: 2
     },
-    
-    // Decúbitos
     {
         question: "Quais são os 3 tipos de decúbito (corpo deitado)?",
         answer: "1) DECÚBITO VENTRAL: deitado de bruços (face para baixo)\n2) DECÚBITO DORSAL: deitado de costas (face para cima)\n3) DECÚBITO LATERAL: deitado de lado (direito ou esquerdo)",
         topic: "Conceitos Anatômicos",
         difficulty: 1
     },
-    
-    // Lateralidade
     {
         question: "Explique os termos de lateralidade.",
         answer: "UNILATERAL: apenas um lado (D ou E)\nBILATERAL: ambos os lados (D e E)\nIPSILATERAL: mesmo lado\nCONTRALATERAL: lado contrário/oposto",
         topic: "Conceitos Anatômicos",
         difficulty: 2
     },
-    
-    // Cavidades do Corpo
     {
         question: "O que são cavidades do corpo e qual sua função?",
         answer: "São espaços no interior do corpo separados por ossos, músculos ou ligamentos. Funções: PROTEÇÃO, SEPARAÇÃO e SUSTENTAÇÃO de órgãos internos.",
@@ -827,12 +713,6 @@ const flashcardsData = [
         topic: "Conceitos Anatômicos",
         difficulty: 2
     },
-    
-    // ============================================
-    // SISTEMA MUSCULAR - PDF 6 (48 páginas)
-    // ============================================
-    
-    // Tipos de Músculos
     {
         question: "Quais são os 3 principais tipos de músculos e seu controle?",
         answer: "1) ESQUELÉTICO: estriado, VOLUNTÁRIO, movimenta ossos\n2) CARDÍACO: estriado, INVOLUNTÁRIO, exclusivo do coração\n3) LISO: não estriado, INVOLUNTÁRIO, movimento lento/peristáltico",
@@ -857,8 +737,6 @@ const flashcardsData = [
         topic: "Sistema Muscular",
         difficulty: 2
     },
-    
-    // Componentes Anatômicos
     {
         question: "Quais são os 3 componentes anatômicos do músculo esquelético?",
         answer: "1) VENTRE MUSCULAR: parte vermelha (fibras musculares)\n2) TENDÃO/APONEUROSE: parte branca (fixação)\n3) FÁSCIA MUSCULAR: membrana que isola as fibras\nFixações: músculo-osso, músculo-músculo, músculo-pele",
@@ -889,8 +767,6 @@ const flashcardsData = [
         topic: "Sistema Muscular",
         difficulty: 2
     },
-    
-    // Contração e Modificações
     {
         question: "O que é necessário para a contração muscular?",
         answer: "1) NEURÔNIO MOTOR: fornece estímulos para contração\n2) VASOS SANGUÍNEOS: carregam nutrientes/energia e removem resíduos da contração",
@@ -903,8 +779,6 @@ const flashcardsData = [
         topic: "Sistema Muscular",
         difficulty: 2
     },
-    
-    // Classificação Muscular
     {
         question: "Quais são os 6 critérios de classificação muscular?",
         answer: "1) AÇÃO: tipo de movimento (flexão, extensão, etc)\n2) FUNÇÃO: agonista, antagonista, sinergista, fixador\n3) VENTRES: número de ventres musculares\n4) ARRANJO DE FIBRAS: paralelas ou oblíquas\n5) ORIGEM: número de tendões de origem\n6) INSERÇÃO: número de tendões de inserção",
@@ -935,8 +809,6 @@ const flashcardsData = [
         topic: "Sistema Muscular",
         difficulty: 2
     },
-    
-    // Funções Gerais
     {
         question: "Quais são as 6 funções gerais dos músculos?",
         answer: "1) MOVIMENTO: alavanca com ossos e articulações\n2) MANTER POSTURA: grau constante de contração\n3) PROTEÇÃO: de ossos e órgãos internos\n4) CONTROLE CORPORAL: movimentos e equilíbrio\n5) MANUTENÇÃO TEMPERATURA: calor através do movimento\n6) FUNÇÕES VITAIS: cardíaco garante circulação sanguínea",
@@ -949,10 +821,6 @@ const flashcardsData = [
         topic: "Sistema Muscular",
         difficulty: 1
     },
-    
-    // ============================================
-    // SISTEMA DIGESTÓRIO
-    // ============================================
     {
         question: "Quais são as duas divisões do trato gastrointestinal?",
         answer: "TRATO SUPERIOR: boca, faringe, esôfago e estômago\nTRATO INFERIOR: intestino delgado e intestino grosso",
@@ -1013,10 +881,6 @@ const flashcardsData = [
         topic: "Sistema Digestório",
         difficulty: 1
     },
-    
-    // ============================================
-    // SISTEMA URINÁRIO
-    // ============================================
     {
         question: "Quais são os órgãos do sistema urinário?",
         answer: "RINS (2): filtram o sangue\nURETERES (2): transportam urina dos rins à bexiga\nBEXIGA: armazena urina\nURETRA: elimina urina para o exterior",
@@ -1077,10 +941,6 @@ const flashcardsData = [
         topic: "Sistema Urinário",
         difficulty: 2
     },
-    
-    // ============================================
-    // SISTEMA TEGUMENTAR
-    // ============================================
     {
         question: "Quais são as três camadas da pele?",
         answer: "1) EPIDERME: camada mais externa, sem vasos sanguíneos\n2) DERME: camada intermediária com vasos, nervos e anexos\n3) HIPODERME: camada profunda de tecido adiposo",
@@ -1141,12 +1001,6 @@ const flashcardsData = [
         topic: "Sistema Tegumentar",
         difficulty: 3
     },
-    
-    // ============================================
-    // PROCESSOS PSICOLÓGICOS BÁSICOS
-    // ============================================
-    
-    // PENSAMENTO E SOLUÇÃO DE PROBLEMAS
     {
         question: "O que é pensamento?",
         answer: "Processo mental de manipular informações para formar conceitos, tomar decisões, resolver problemas e criar ideias.",
@@ -1189,8 +1043,6 @@ const flashcardsData = [
         topic: "Pensamento e Solução de Problemas",
         difficulty: 1
     },
-    
-    // EMOÇÕES
     {
         question: "O que são emoções?",
         answer: "Respostas complexas envolvendo experiência subjetiva, expressão fisiológica e comportamental a estímulos significativos.",
@@ -1239,8 +1091,6 @@ const flashcardsData = [
         topic: "Emoções",
         difficulty: 2
     },
-    
-    // ENQUADRAMENTO
     {
         question: "O que é enquadramento (framing)?",
         answer: "A maneira como uma informação é apresentada, que pode influenciar decisões e julgamentos sem alterar os fatos objetivos.",
@@ -1271,8 +1121,6 @@ const flashcardsData = [
         topic: "Enquadramento",
         difficulty: 2
     },
-    
-    // MEMÓRIA
     {
         question: "Quais são os três tipos de memória?",
         answer: "1) SENSORIAL: segundos, registro automático\n2) CURTO PRAZO (trabalho): 20-30 segundos, 7±2 itens\n3) LONGO PRAZO: permanente, capacidade ilimitada",
@@ -1321,8 +1169,6 @@ const flashcardsData = [
         topic: "Memória",
         difficulty: 2
     },
-    
-    // MOTIVAÇÃO
     {
         question: "O que é motivação?",
         answer: "Processo que inicia, dirige e mantém comportamentos orientados a objetivos. Envolve fatores biológicos, emocionais, sociais e cognitivos.",
@@ -1359,8 +1205,6 @@ const flashcardsData = [
         topic: "Motivação",
         difficulty: 2
     },
-    
-    // POR QUE O AMOR É IMPORTANTE
     {
         question: "Qual a tese central do livro 'Por que o amor é importante'?",
         answer: "O amor e cuidado afetivo nos primeiros anos são fatores BIOLÓGICOS essenciais para o desenvolvimento saudável do cérebro.",
@@ -1415,12 +1259,6 @@ const flashcardsData = [
         topic: "Por que o amor é importante",
         difficulty: 3
     },
-    
-    // ============================================
-    // HISTÓRIA DA PSICOLOGIA
-    // ============================================
-    
-    // PERSPECTIVAS TEÓRICAS INICIAIS
     {
         question: "Quando e onde foi fundado o primeiro laboratório de psicologia?",
         answer: "1879, em Leipzig, Alemanha, por Wilhelm Wundt. Marco do nascimento da psicologia científica.",
@@ -1457,8 +1295,6 @@ const flashcardsData = [
         topic: "Perspectivas Teóricas Iniciais",
         difficulty: 2
     },
-    
-    // GESTALT
     {
         question: "O que significa Gestalt?",
         answer: "Palavra alemã que significa 'forma' ou 'configuração'. Princípio: 'O todo é maior que a soma das partes'.",
@@ -1483,8 +1319,6 @@ const flashcardsData = [
         topic: "Gestalt",
         difficulty: 2
     },
-    
-    // PSICANÁLISE
     {
         question: "Quem fundou a psicanálise?",
         answer: "Sigmund Freud, médico neurologista austríaco, no final do século XIX.",
@@ -1521,8 +1355,6 @@ const flashcardsData = [
         topic: "Psicanálise",
         difficulty: 2
     },
-    
-    // PSICOLOGIA E PROFISSÃO
     {
         question: "Quando a profissão de psicólogo foi regulamentada no Brasil?",
         answer: "1962, pela Lei 4.119. Estabeleceu requisitos de formação e áreas de atuação.",
@@ -1553,8 +1385,6 @@ const flashcardsData = [
         topic: "Psicologia e Profissão",
         difficulty: 2
     },
-    
-    // INFLUÊNCIA DA MEDICINA
     {
         question: "Quando iniciou o primeiro curso de Psicologia no Brasil?",
         answer: "1953, na PUC-Rio, antes mesmo da regulamentação da profissão em 1962.",
@@ -1585,8 +1415,6 @@ const flashcardsData = [
         topic: "Influência da Medicina",
         difficulty: 2
     },
-    
-    // SENSO COMUM VS CIÊNCIA
     {
         question: "O que é senso comum?",
         answer: "Conhecimento intuitivo, superficial e não sistemático usado no cotidiano. Baseado em experiências pessoais e tradição.",
@@ -1630,5 +1458,3 @@ const flashcardsData = [
         difficulty: 2
     }
 ];
-
-
