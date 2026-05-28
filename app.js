@@ -80,6 +80,15 @@ document.querySelectorAll('.mode-btn').forEach(button => {
     });
 });
 
+// Event Listeners - Content Viewer
+document.querySelectorAll('.content-nav-btn').forEach(button => {
+    button.addEventListener('click', () => {
+        document.querySelectorAll('.content-nav-btn').forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        loadContentSection(button.dataset.section);
+    });
+});
+
 viewHistoryBtn.addEventListener('click', showHistory);
 closeHistoryModal.addEventListener('click', () => {
     historyModal.style.display = 'none';
@@ -304,8 +313,36 @@ filterButtons.forEach(button => {
         filterButtons.forEach(btn => btn.classList.remove('active'));
         button.classList.add('active');
         selectedDifficulty = button.dataset.difficulty;
+        updateDueCardsCount();
     });
 });
+
+// Filtros de modo de revisão
+const reviewModeButtons = document.querySelectorAll('.filter-btn[data-review-mode]');
+let selectedReviewMode = 'all';
+
+reviewModeButtons.forEach(button => {
+    button.addEventListener('click', () => {
+        reviewModeButtons.forEach(btn => btn.classList.remove('active'));
+        button.classList.add('active');
+        selectedReviewMode = button.dataset.reviewMode;
+        updateDueCardsCount();
+    });
+});
+
+// Atualizar contador de cards devido para revisão
+function updateDueCardsCount() {
+    const dueCardsCountDiv = document.getElementById('dueCardsCount');
+    const dueCardsNumber = document.getElementById('dueCardsNumber');
+    
+    if (selectedReviewMode === 'due') {
+        const dueCards = getCardsDueForReview(flashcardsData);
+        dueCardsNumber.textContent = dueCards.length;
+        dueCardsCountDiv.style.display = 'block';
+    } else {
+        dueCardsCountDiv.style.display = 'none';
+    }
+}
 
 // Event Listeners para seleção de tópico
 topicButtons.forEach(button => {
@@ -485,6 +522,9 @@ function selectMode(mode) {
         progressContainer.style.display = 'block';
     } else if (mode === 'quiz') {
         quizDisciplineSelection.style.display = 'block';
+    } else if (mode === 'content') {
+        document.getElementById('contentViewer').style.display = 'block';
+        loadContentSection('anatomia');
     }
 }
 
@@ -497,6 +537,7 @@ function backToModeSelection() {
     quizTopicSelection.style.display = 'none';
     quizContainer.style.display = 'none';
     progressContainer.style.display = 'none';
+    document.getElementById('contentViewer').style.display = 'none';
     
     // Mostrar seleção de modo
     modeSelection.style.display = 'block';
@@ -691,15 +732,19 @@ function showQuizResults(score, correct, incorrect, skipped, duration, resultsBy
     
     let performance = '';
     let performanceColor = '';
+    let performanceIcon = '';
     if (score >= 80) {
-        performance = 'Excelente';
+        performance = 'Mandou muito bem!';
         performanceColor = '#2e7d32';
+        performanceIcon = '<i class="fas fa-fire"></i>';
     } else if (score >= 60) {
-        performance = 'Bom';
+        performance = 'Tá indo bem!';
         performanceColor = '#f57c00';
+        performanceIcon = '<i class="fas fa-check"></i>';
     } else {
-        performance = 'Precisa Melhorar';
+        performance = 'Vamos melhorar!';
         performanceColor = '#c62828';
+        performanceIcon = '<i class="fas fa-book"></i>';
     }
     
     // Gerar relatório por tema
@@ -707,7 +752,7 @@ function showQuizResults(score, correct, incorrect, skipped, duration, resultsBy
     if (resultsByTopic && Object.keys(resultsByTopic).length > 1) {
         topicReportHTML = `
             <div class="report-section" style="margin-top: 30px; padding: 20px; background: #f5f5f5; border-radius: 12px;">
-                <h3 style="margin-top: 0; color: #2e7d32;">Desempenho por Tema</h3>
+                <h3 style="margin-top: 0; color: #333;"><i class="fas fa-chart-bar"></i> Como você foi em cada tema</h3>
                 ${Object.entries(resultsByTopic).map(([topic, stats]) => {
                     const topicScore = Math.round((stats.correct / stats.total) * 100);
                     const topicColor = topicScore >= 70 ? '#2e7d32' : topicScore >= 50 ? '#f57c00' : '#c62828';
@@ -727,38 +772,38 @@ function showQuizResults(score, correct, incorrect, skipped, duration, resultsBy
     
     const html = `
         <div class="quiz-results">
-            <h2>Simulado Concluído</h2>
+            <h2><i class="fas fa-bullseye"></i> Seu Resultado</h2>
             <div style="margin-bottom: 15px;">
                 <div style="font-size: 0.9rem; color: #666;">Disciplina: ${currentDiscipline}</div>
                 <div style="font-size: 0.9rem; color: #666;">Temas: ${selectedTopics.join(', ')}</div>
             </div>
             <div class="quiz-score">${score}%</div>
             <div style="font-size: 1.2rem; color: ${performanceColor}; margin-bottom: 20px; font-weight: bold;">
-                ${performance}
+                <span style="font-size: 1.5rem; margin-right: 8px;">${performanceIcon}</span>${performance}
             </div>
             
             <div class="quiz-performance">
                 <div class="performance-item">
-                    <div class="performance-label">Corretas</div>
+                    <div class="performance-label"><i class="fas fa-check-circle"></i> Acertou</div>
                     <div class="performance-value correct">${correct}</div>
                 </div>
                 <div class="performance-item">
-                    <div class="performance-label">Incorretas</div>
+                    <div class="performance-label"><i class="fas fa-times-circle"></i> Errou</div>
                     <div class="performance-value incorrect">${incorrect}</div>
                 </div>
                 <div class="performance-item">
-                    <div class="performance-label">Não Respondidas</div>
+                    <div class="performance-label">⊘ Pulou</div>
                     <div class="performance-value skipped">${skipped}</div>
                 </div>
             </div>
             
             <div class="report-section">
                 <div class="report-item">
-                    <span class="report-item-label">Tempo Total:</span>
+                    <span class="report-item-label"><i class="fas fa-clock"></i> Tempo:</span>
                     <span class="report-item-value">${minutes}min ${seconds}s</span>
                 </div>
                 <div class="report-item">
-                    <span class="report-item-label">Data:</span>
+                    <span class="report-item-label">📅 Data:</span>
                     <span class="report-item-value">${new Date().toLocaleString('pt-BR')}</span>
                 </div>
             </div>
@@ -766,7 +811,7 @@ function showQuizResults(score, correct, incorrect, skipped, duration, resultsBy
             ${topicReportHTML}
             
             <button onclick="backToModeSelection()" class="report-btn" style="margin-top: 20px;">
-                Voltar ao Início
+                ← Voltar pro Início
             </button>
         </div>
     `;
@@ -781,36 +826,49 @@ function showHistory() {
     if (flashcardHistory.length === 0 && quizHistory.length === 0) {
         historyContent.innerHTML = `
             <div class="empty-history">
-                <div class="empty-history-icon">📊</div>
-                <p>Nenhuma tentativa registrada ainda.</p>
-                <p style="font-size: 0.9rem; margin-top: 10px;">Comece estudando para ver seu histórico aqui!</p>
+                <div class="empty-history-icon" style="font-size: 3rem; color: #999;">📭</div>
+                <p>Ainda não tem nada aqui!</p>
+                <p style="font-size: 0.9rem; margin-top: 10px;">Comece a estudar pra ver seu histórico aparecer aqui</p>
             </div>
         `;
     } else {
-        let html = '<h3>Histórico de Simulados</h3>';
+        let html = '<h3><i class="fas fa-chart-line"></i> Sua Evolução</h3>';
         
         if (quizHistory.length > 0) {
-            html += `
-                <table class="history-table">
-                    <thead>
-                        <tr>
-                            <th>Data</th>
-                            <th>Disciplina</th>
-                            <th>Temas</th>
-                            <th>Nota</th>
-                            <th>Acertos</th>
-                            <th>Tempo</th>
-                        </tr>
-                    </thead>
-                    <tbody>
-            `;
-            
             // Ordenar por data (mais recente primeiro)
             const sortedQuiz = [...quizHistory].sort((a, b) =>
                 new Date(b.date) - new Date(a.date)
             );
             
-            sortedQuiz.forEach(attempt => {
+            // Gráfico de evolução
+            html += generateEvolutionChart(sortedQuiz);
+            
+            // Estatísticas comparativas
+            html += generateComparativeStats(sortedQuiz);
+            
+            // Análise por disciplina
+            html += generateDisciplineAnalysis(sortedQuiz);
+            
+            // Tabela de histórico
+            html += `
+                <div style="margin-top: 30px;">
+                    <h3>Histórico Detalhado</h3>
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Data</th>
+                                <th>Disciplina</th>
+                                <th>Temas</th>
+                                <th>Nota</th>
+                                <th>Acertos</th>
+                                <th>Tempo</th>
+                                <th>Evolução</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+            `;
+            
+            sortedQuiz.forEach((attempt, index) => {
                 const date = new Date(attempt.date).toLocaleString('pt-BR', {
                     day: '2-digit',
                     month: '2-digit',
@@ -826,9 +884,26 @@ function showHistory() {
                 if (attempt.score >= 80) badgeClass = 'excellent';
                 else if (attempt.score >= 60) badgeClass = 'good';
                 
-                // Suporte para formato antigo (topic) e novo (discipline + topics)
                 const discipline = attempt.discipline || 'Anatomia';
                 const topics = attempt.topics ? attempt.topics.join(', ') : (attempt.topic || 'Geral');
+                
+                // Calcular evolução comparando com tentativa anterior da mesma disciplina
+                let evolutionHTML = '<span style="color: #999;">-</span>';
+                if (index < sortedQuiz.length - 1) {
+                    const previousSameDiscipline = sortedQuiz.slice(index + 1).find(a =>
+                        (a.discipline || 'Anatomia') === discipline
+                    );
+                    if (previousSameDiscipline) {
+                        const diff = attempt.score - previousSameDiscipline.score;
+                        if (diff > 0) {
+                            evolutionHTML = `<span style="color: #2e7d32; font-weight: bold;">+${diff}%</span>`;
+                        } else if (diff < 0) {
+                            evolutionHTML = `<span style="color: #c62828; font-weight: bold;">${diff}%</span>`;
+                        } else {
+                            evolutionHTML = `<span style="color: #666;">0%</span>`;
+                        }
+                    }
+                }
                 
                 html += `
                     <tr>
@@ -838,31 +913,13 @@ function showHistory() {
                         <td><span class="score-badge ${badgeClass}">${attempt.score}%</span></td>
                         <td>${attempt.correct}/${attempt.total}</td>
                         <td>${minutes}:${seconds.toString().padStart(2, '0')}</td>
+                        <td>${evolutionHTML}</td>
                     </tr>
                 `;
             });
             
-            html += '</tbody></table>';
+            html += '</tbody></table></div>';
             
-            // Estatísticas gerais
-            const avgScore = Math.round(
-                quizHistory.reduce((sum, a) => sum + a.score, 0) / quizHistory.length
-            );
-            const totalAttempts = quizHistory.length;
-            
-            html += `
-                <div class="report-section" style="margin-top: 25px;">
-                    <h3>Estatísticas Gerais</h3>
-                    <div class="report-item">
-                        <span class="report-item-label">Total de Tentativas:</span>
-                        <span class="report-item-value">${totalAttempts}</span>
-                    </div>
-                    <div class="report-item">
-                        <span class="report-item-label">Média Geral:</span>
-                        <span class="report-item-value">${avgScore}%</span>
-                    </div>
-                </div>
-            `;
         } else {
             html += '<p style="text-align: center; color: #999; padding: 20px;">Nenhum simulado realizado ainda.</p>';
         }
@@ -871,6 +928,215 @@ function showHistory() {
     }
     
     historyModal.style.display = 'flex';
+}
+
+// Gerar gráfico de evolução temporal
+function generateEvolutionChart(history) {
+    if (history.length < 2) return '';
+    
+    const recentAttempts = history.slice(0, 10).reverse(); // Últimas 10 tentativas
+    const maxScore = 100;
+    const chartHeight = 200;
+    
+    let points = '';
+    let labels = '';
+    
+    recentAttempts.forEach((attempt, index) => {
+        const x = (index / (recentAttempts.length - 1)) * 100;
+        const y = chartHeight - (attempt.score / maxScore) * chartHeight;
+        points += `${x},${y} `;
+        
+        const date = new Date(attempt.date);
+        const dateStr = `${date.getDate()}/${date.getMonth() + 1}`;
+        labels += `
+            <div style="position: absolute; left: ${x}%; bottom: -25px; transform: translateX(-50%); font-size: 0.75rem; color: #666;">
+                ${dateStr}
+            </div>
+        `;
+    });
+    
+    return `
+        <div class="report-section" style="margin-bottom: 30px;">
+            <h3>Evolução de Desempenho</h3>
+            <div style="position: relative; padding: 20px; background: #f9f9f9; border-radius: 8px;">
+                <svg width="100%" height="${chartHeight}" style="display: block;">
+                    <!-- Grade -->
+                    <line x1="0" y1="${chartHeight * 0.2}" x2="100%" y2="${chartHeight * 0.2}" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="0" y1="${chartHeight * 0.4}" x2="100%" y2="${chartHeight * 0.4}" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="0" y1="${chartHeight * 0.6}" x2="100%" y2="${chartHeight * 0.6}" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,5"/>
+                    <line x1="0" y1="${chartHeight * 0.8}" x2="100%" y2="${chartHeight * 0.8}" stroke="#e0e0e0" stroke-width="1" stroke-dasharray="5,5"/>
+                    
+                    <!-- Linha de evolução -->
+                    <polyline points="${points}" fill="none" stroke="#2e7d32" stroke-width="3" style="vector-effect: non-scaling-stroke;"/>
+                    
+                    <!-- Pontos -->
+                    ${recentAttempts.map((attempt, index) => {
+                        const x = (index / (recentAttempts.length - 1)) * 100;
+                        const y = chartHeight - (attempt.score / maxScore) * chartHeight;
+                        const color = attempt.score >= 80 ? '#2e7d32' : attempt.score >= 60 ? '#f57c00' : '#c62828';
+                        return `<circle cx="${x}%" cy="${y}" r="5" fill="${color}" stroke="white" stroke-width="2"/>`;
+                    }).join('')}
+                </svg>
+                <div style="position: relative; height: 30px; margin-top: 10px;">
+                    ${labels}
+                </div>
+                <div style="text-align: center; margin-top: 35px; font-size: 0.85rem; color: #666;">
+                    Últimas ${recentAttempts.length} tentativas
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Gerar estatísticas comparativas
+function generateComparativeStats(history) {
+    const totalAttempts = history.length;
+    const avgScore = Math.round(history.reduce((sum, a) => sum + a.score, 0) / totalAttempts);
+    const bestScore = Math.max(...history.map(a => a.score));
+    const worstScore = Math.min(...history.map(a => a.score));
+    
+    // Calcular tendência (últimas 5 vs primeiras 5)
+    let trend = 'Estável';
+    let trendColor = '#666';
+    if (history.length >= 5) {
+        const recent5 = history.slice(0, 5);
+        const first5 = history.slice(-5);
+        const recentAvg = recent5.reduce((sum, a) => sum + a.score, 0) / recent5.length;
+        const firstAvg = first5.reduce((sum, a) => sum + a.score, 0) / first5.length;
+        const diff = recentAvg - firstAvg;
+        
+        if (diff > 5) {
+            trend = `Crescente (+${Math.round(diff)}%)`;
+            trendColor = '#2e7d32';
+        } else if (diff < -5) {
+            trend = `Decrescente (${Math.round(diff)}%)`;
+            trendColor = '#c62828';
+        }
+    }
+    
+    // Taxa de aproveitamento (>= 60%)
+    const passedAttempts = history.filter(a => a.score >= 60).length;
+    const passRate = Math.round((passedAttempts / totalAttempts) * 100);
+    
+    return `
+        <div class="report-section" style="margin-bottom: 30px;">
+            <h3>Estatísticas Gerais</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 15px;">
+                <div style="padding: 15px; background: #e8f5e9; border-radius: 8px; border-left: 4px solid #2e7d32;">
+                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">Total de Tentativas</div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #2e7d32;">${totalAttempts}</div>
+                </div>
+                <div style="padding: 15px; background: #e3f2fd; border-radius: 8px; border-left: 4px solid #1976d2;">
+                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">Média Geral</div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #1976d2;">${avgScore}%</div>
+                </div>
+                <div style="padding: 15px; background: #f3e5f5; border-radius: 8px; border-left: 4px solid #7b1fa2;">
+                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">Melhor Nota</div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #7b1fa2;">${bestScore}%</div>
+                </div>
+                <div style="padding: 15px; background: #fff3e0; border-radius: 8px; border-left: 4px solid #f57c00;">
+                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">Taxa de Aproveitamento</div>
+                    <div style="font-size: 1.8rem; font-weight: bold; color: #f57c00;">${passRate}%</div>
+                </div>
+                <div style="padding: 15px; background: #fce4ec; border-radius: 8px; border-left: 4px solid ${trendColor};">
+                    <div style="font-size: 0.85rem; color: #666; margin-bottom: 5px;">Tendência</div>
+                    <div style="font-size: 1.3rem; font-weight: bold; color: ${trendColor};">${trend}</div>
+                </div>
+            </div>
+        </div>
+    `;
+}
+
+// Gerar análise por disciplina
+function generateDisciplineAnalysis(history) {
+    const byDiscipline = {};
+    
+    history.forEach(attempt => {
+        const discipline = attempt.discipline || 'Anatomia';
+        if (!byDiscipline[discipline]) {
+            byDiscipline[discipline] = {
+                attempts: 0,
+                totalScore: 0,
+                bestScore: 0,
+                topics: {}
+            };
+        }
+        
+        byDiscipline[discipline].attempts++;
+        byDiscipline[discipline].totalScore += attempt.score;
+        byDiscipline[discipline].bestScore = Math.max(byDiscipline[discipline].bestScore, attempt.score);
+        
+        // Análise por tema
+        if (attempt.resultsByTopic) {
+            Object.entries(attempt.resultsByTopic).forEach(([topic, stats]) => {
+                if (!byDiscipline[discipline].topics[topic]) {
+                    byDiscipline[discipline].topics[topic] = {
+                        correct: 0,
+                        total: 0
+                    };
+                }
+                byDiscipline[discipline].topics[topic].correct += stats.correct;
+                byDiscipline[discipline].topics[topic].total += stats.total;
+            });
+        }
+    });
+    
+    let html = `
+        <div class="report-section" style="margin-bottom: 30px;">
+            <h3>Análise por Disciplina</h3>
+    `;
+    
+    Object.entries(byDiscipline).forEach(([discipline, data]) => {
+        const avgScore = Math.round(data.totalScore / data.attempts);
+        const avgColor = avgScore >= 70 ? '#2e7d32' : avgScore >= 50 ? '#f57c00' : '#c62828';
+        
+        html += `
+            <div style="margin-bottom: 20px; padding: 20px; background: #f9f9f9; border-radius: 8px; border-left: 4px solid ${avgColor};">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;">
+                    <h4 style="margin: 0;">${discipline}</h4>
+                    <div style="text-align: right;">
+                        <div style="font-size: 0.85rem; color: #666;">Média</div>
+                        <div style="font-size: 1.5rem; font-weight: bold; color: ${avgColor};">${avgScore}%</div>
+                    </div>
+                </div>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 15px;">
+                    <div>
+                        <div style="font-size: 0.8rem; color: #666;">Tentativas</div>
+                        <div style="font-weight: bold;">${data.attempts}</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 0.8rem; color: #666;">Melhor Nota</div>
+                        <div style="font-weight: bold; color: #2e7d32;">${data.bestScore}%</div>
+                    </div>
+                </div>
+        `;
+        
+        // Desempenho por tema
+        if (Object.keys(data.topics).length > 0) {
+            html += `<div style="margin-top: 15px; padding-top: 15px; border-top: 1px solid #ddd;">
+                <div style="font-size: 0.9rem; font-weight: bold; margin-bottom: 10px; color: #555;">Desempenho por Tema:</div>
+            `;
+            
+            Object.entries(data.topics).forEach(([topic, stats]) => {
+                const topicScore = Math.round((stats.correct / stats.total) * 100);
+                const topicColor = topicScore >= 70 ? '#2e7d32' : topicScore >= 50 ? '#f57c00' : '#c62828';
+                
+                html += `
+                    <div style="display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #eee;">
+                        <span style="font-size: 0.85rem;">${topic}</span>
+                        <span style="font-weight: bold; color: ${topicColor};">${topicScore}% (${stats.correct}/${stats.total})</span>
+                    </div>
+                `;
+            });
+            
+            html += '</div>';
+        }
+        
+        html += '</div>';
+    });
+    
+    html += '</div>';
+    return html;
 }
 
 nextBtn.addEventListener('click', showNextCard);
@@ -955,6 +1221,16 @@ function selectTopic(topic) {
         currentCards = allCards.filter(card => card.difficulty === parseInt(selectedDifficulty));
     }
     
+    // Filtrar por modo de revisão
+    if (selectedReviewMode === 'due') {
+        const dueCards = getCardsDueForReview(currentCards);
+        if (dueCards.length === 0) {
+            alert('Nenhum card aguardando revisão neste tópico. Todos os cards estão em dia!');
+            return;
+        }
+        currentCards = sortCardsByPriority(dueCards);
+    }
+    
     if (currentCards.length === 0) {
         alert('Nenhum flashcard encontrado com este filtro. Tente outro nível de dificuldade.');
         return;
@@ -975,6 +1251,7 @@ function selectTopic(topic) {
     topicSelection.style.display = 'none';
     flashcardContainer.style.display = 'block';
     statisticsDiv.style.display = 'block';
+    progressContainer.style.display = 'block';
     
     // Mostrar primeiro card
     showCard();
@@ -1078,6 +1355,11 @@ function markCard(type) {
     // Salvar no histórico geral
     saveToGeneralHistory(currentCard, type);
     
+    // Atualizar sistema de revisão espaçada
+    const cardId = `${currentCard.topic}-${currentCard.question.substring(0, 50)}`;
+    const performance = type === 'know' ? 'know' : type === 'study' ? 'review' : 'forgot';
+    updateCardSR(cardId, performance);
+    
     // Atualizar estatísticas
     statistics[type]++;
     updateStatistics();
@@ -1132,7 +1414,7 @@ function showDetailedReport() {
     const total = statistics.know + statistics.study + statistics.dontKnow;
     
     if (total === 0) {
-        alert('Responda alguns flashcards primeiro para ver o relatório!');
+        alert('Ops! Você precisa responder alguns cards antes de ver o relatório');
         return;
     }
     
@@ -1171,17 +1453,17 @@ function showDetailedReport() {
     // Gerar HTML do relatório
     let html = `
         <div class="report-section">
-            <h3>RESUMO GERAL</h3>
+            <h3><i class="fas fa-chart-pie"></i> Resumo Geral</h3>
             <div class="report-item">
-                <span class="report-item-label">Estudante:</span>
+                <span class="report-item-label">👤 Você:</span>
                 <span class="report-item-value">${userName || 'Não informado'}</span>
             </div>
             <div class="report-item">
-                <span class="report-item-label">Total de Respostas:</span>
+                <span class="report-item-label">📝 Total:</span>
                 <span class="report-item-value">${total}</span>
             </div>
             <div class="report-item">
-                <span class="report-item-label">Aproveitamento:</span>
+                <span class="report-item-label"><i class="fas fa-bullseye"></i> Aproveitamento:</span>
                 <span class="report-item-value" style="color: ${percentage >= 70 ? 'var(--secondary-color)' : percentage >= 50 ? 'var(--warning-color)' : 'var(--danger-color)'}">
                     ${percentage}%
                 </span>
@@ -1215,13 +1497,13 @@ function showDetailedReport() {
         </div>
         
         <div class="report-section">
-            <h3>DESEMPENHO POR DIFICULDADE</h3>
+            <h3><i class="fas fa-chart-bar"></i> Como você foi em cada nível</h3>
             ${[1, 2, 3].map(diff => {
                 const diffData = byDifficulty[diff];
                 const diffTotal = diffData.know + diffData.study + diffData.dontKnow;
                 if (diffTotal === 0) return '';
                 const diffPercentage = Math.round((diffData.know / diffTotal) * 100);
-                const diffLabel = {1: 'Básico', 2: 'Intermediário', 3: 'Avançado'}[diff];
+                const diffLabel = {1: '<i class="fas fa-smile"></i> Básico', 2: '<i class="fas fa-brain"></i> Intermediário', 3: '<i class="fas fa-fire"></i> Avançado'}[diff];
                 return `
                     <div class="report-item">
                         <span class="report-item-label">${diffLabel}</span>
@@ -1235,7 +1517,7 @@ function showDetailedReport() {
         
         ${mostMissed.length > 0 ? `
         <div class="report-section">
-            <h3>CARDS QUE MAIS ERROU</h3>
+            <h3>📌 Precisa revisar mais</h3>
             ${mostMissed.map(card => `
                 <div class="report-item">
                     <span class="report-item-label">${card.question.substring(0, 50)}...</span>
@@ -1245,14 +1527,14 @@ function showDetailedReport() {
                 </div>
             `).join('')}
             <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
-                <strong>DICA:</strong> Revise estes cards com mais atenção!
+                <i class="fas fa-lightbulb"></i> <strong>Dica:</strong> Dá uma olhada nesses cards de novo!
             </p>
         </div>
         ` : ''}
         
         ${mostCorrect.length > 0 ? `
         <div class="report-section">
-            <h3>CARDS QUE MAIS ACERTOU</h3>
+            <h3>⭐ Você manda bem nisso!</h3>
             ${mostCorrect.map(card => `
                 <div class="report-item">
                     <span class="report-item-label">${card.question.substring(0, 50)}...</span>
@@ -1262,22 +1544,22 @@ function showDetailedReport() {
                 </div>
             `).join('')}
             <p style="margin-top: 15px; color: #666; font-size: 0.9rem;">
-                <strong>PARABÉNS, ${userName}!</strong> Você domina estes conceitos!
+                <i class="fas fa-trophy"></i> <strong>Mandou bem${userName ? ', ' + userName : ''}!</strong> Você domina esses conceitos!
             </p>
         </div>
         ` : ''}
         
         <div class="report-section">
-            <h3>RECOMENDAÇÕES</h3>
+            <h3><i class="fas fa-lightbulb"></i> O que fazer agora</h3>
             <div style="background: #f8f9fa; padding: 15px; border-radius: 10px;">
                 ${percentage >= 80 ?
-                    `<p><strong>EXCELENTE, ${userName}!</strong> Você está dominando o conteúdo. Continue praticando para manter o conhecimento.</p>` :
+                    `<p><i class="fas fa-trophy"></i> <strong>Arrasou${userName ? ', ' + userName : ''}!</strong> Você tá dominando o conteúdo. Continua assim!</p>` :
                     percentage >= 60 ?
-                    '<p><strong>BOM TRABALHO!</strong> Revise os cards marcados como "Não Sei" e continue estudando.</p>' :
-                    '<p><strong>CONTINUE PRATICANDO!</strong> Foque nos cards de nível básico primeiro e revise com frequência.</p>'
+                    '<p><i class="fas fa-thumbs-up"></i> <strong>Tá indo bem!</strong> Dá uma revisada nos cards que você marcou como "Não Sei".</p>' :
+                    '<p><i class="fas fa-dumbbell"></i> <strong>Vamos lá!</strong> Começa pelos cards mais fáceis e vai revisando aos poucos.</p>'
                 }
                 ${statistics.dontKnow > statistics.know ?
-                    '<p style="margin-top: 10px;"><strong>ATENÇÃO:</strong> Você marcou mais cards como "Não Sei" do que "Sei". Considere revisar o material antes de continuar.</p>' :
+                    '<p style="margin-top: 10px;"><i class="fas fa-exclamation-triangle"></i> <strong>Opa!</strong> Você marcou mais "Não Sei" do que "Sei". Que tal dar uma olhada no material de novo?</p>' :
                     ''
                 }
             </div>
@@ -1292,22 +1574,22 @@ function showCompletionMessage() {
     const total = statistics.know + statistics.study + statistics.dontKnow;
     const percentage = total > 0 ? Math.round((statistics.know / total) * 100) : 0;
     
-    let message = `Parabéns! Você completou todos os flashcards!\n\n`;
-    message += `Seu desempenho:\n`;
+    let message = `Eba! Você terminou todos os cards!\n\n`;
+    message += `Como você foi:\n`;
     message += `Sei: ${statistics.know}\n`;
     message += `Revisar: ${statistics.study}\n`;
     message += `Não Sei: ${statistics.dontKnow}\n\n`;
     message += `Aproveitamento: ${percentage}%\n\n`;
     
     if (percentage >= 80) {
-        message += `Excelente trabalho!\n\n`;
+        message += `Arrasou demais!\n\n`;
     } else if (percentage >= 60) {
-        message += `Bom trabalho! Continue estudando!\n\n`;
+        message += `Mandou bem! Continua assim!\n\n`;
     } else {
-        message += `Continue praticando! A prática leva à perfeição!\n\n`;
+        message += `Bora praticar mais! Você consegue!\n\n`;
     }
     
-    message += `Deseja ver o relatório detalhado?`;
+    message += `Quer ver o relatório completo?`;
     
     if (confirm(message)) {
         showDetailedReport();
@@ -1317,7 +1599,7 @@ function showCompletionMessage() {
 function backToTopics() {
     // Confirmar se deseja voltar
     if (statistics.know + statistics.study + statistics.dontKnow > 0) {
-        if (!confirm('Deseja voltar aos tópicos? Seu progresso será perdido.')) {
+        if (!confirm('Quer mesmo voltar? Você vai perder o progresso dessa sessão 😕')) {
             return;
         }
     }
@@ -1400,10 +1682,10 @@ function loadProgress() {
 // Salvar progresso periodicamente
 setInterval(saveProgress, 30000); // A cada 30 segundos
 
-// Carregar progresso ao iniciar
-window.addEventListener('load', () => {
-    loadProgress();
-});
+// Carregar progresso ao iniciar - DESABILITADO para evitar mostrar flashcards automaticamente
+// window.addEventListener('load', () => {
+//     loadProgress();
+// });
 
 // Prevenir perda de dados ao fechar
 window.addEventListener('beforeunload', (e) => {
@@ -1467,4 +1749,435 @@ function generateReportText() {
     text += `Relatório gerado automaticamente pelo Sistema de Estudo de Anatomia\n`;
     
     return text;
+}
+
+// Função para carregar conteúdo de estudo
+function loadContentSection(section) {
+    const contentBody = document.getElementById('contentBody');
+    contentBody.innerHTML = '<p style="text-align: center; color: #666; padding: 40px;">Carregando conteúdo...</p>';
+    
+    const content = getStudyContent(section);
+    contentBody.innerHTML = content;
+    contentBody.scrollTop = 0;
+}
+
+// Função para obter conteúdo de estudo por seção
+function getStudyContent(section) {
+    const contents = {
+        anatomia: `
+            <h3>ANATOMIA</h3>
+            
+            <h4>Sistema Tegumentar</h4>
+            <p><strong>Pele:</strong> Maior órgão do corpo humano (~2m², 15% do peso corporal)</p>
+            
+            <p><strong>Camadas da Pele:</strong></p>
+            <ul>
+                <li><strong>Epiderme (ectoderme):</strong> Camada mais externa
+                    <ul>
+                        <li>5 camadas: córnea, lúcida, granulosa, espinhosa e basal</li>
+                        <li>Células: queratinócitos (95%), melanócitos, células de Merkel, células de Langerhans</li>
+                        <li>Renovação: 30-45 dias</li>
+                    </ul>
+                </li>
+                <li><strong>Derme (mesoderme):</strong> Rica em colágeno e elastina
+                    <ul>
+                        <li>Camada papilar: tecido conjuntivo frouxo</li>
+                        <li>Camada reticular: tecido conjuntivo denso</li>
+                        <li>Contém vasos sanguíneos, nervos e receptores sensoriais</li>
+                    </ul>
+                </li>
+                <li><strong>Hipoderme:</strong> Tecido adiposo
+                    <ul>
+                        <li>Reserva energética</li>
+                        <li>Isolamento térmico</li>
+                        <li>Proteção mecânica</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h4>Receptores Sensoriais</h4>
+            <ul>
+                <li><strong>Meissner:</strong> Tato (superficial)</li>
+                <li><strong>Pacini/Vater:</strong> Pressão e vibração (profundo)</li>
+                <li><strong>Krause:</strong> Frio</li>
+                <li><strong>Ruffini:</strong> Calor</li>
+                <li><strong>Terminações livres:</strong> Dor, temperatura</li>
+            </ul>
+            
+            <h4>Sistema Muscular</h4>
+            <p><strong>Tipos de Músculos:</strong></p>
+            <ul>
+                <li><strong>Esquelético:</strong> Estriado, voluntário, movimento dos ossos</li>
+                <li><strong>Cardíaco:</strong> Estriado, involuntário, contração rítmica</li>
+                <li><strong>Liso:</strong> Não estriado, involuntário, órgãos internos</li>
+            </ul>
+            
+            <p><strong>Componentes Anatômicos:</strong></p>
+            <ul>
+                <li><strong>Ventre muscular:</strong> Parte vermelha (fibras musculares)</li>
+                <li><strong>Tendão:</strong> Estrutura branca que conecta músculo ao osso</li>
+                <li><strong>Aponeurose:</strong> Tendão em forma de lâmina</li>
+                <li><strong>Fáscia:</strong> Membrana que isola as fibras musculares</li>
+            </ul>
+            
+            <h4>Sistema Digestório</h4>
+            <p><strong>Divisões:</strong></p>
+            <ul>
+                <li><strong>Trato Superior:</strong> Boca, faringe, esôfago, estômago</li>
+                <li><strong>Trato Inferior:</strong> Intestino delgado, intestino grosso</li>
+            </ul>
+            
+            <p><strong>Digestão:</strong></p>
+            <ul>
+                <li><strong>Química:</strong> Enzimas transformam moléculas complexas em simples</li>
+                <li><strong>Mecânica:</strong> Mastigação e movimentos peristálticos</li>
+            </ul>
+            
+            <h4>Sistema Urinário</h4>
+            <p><strong>Estruturas:</strong></p>
+            <ul>
+                <li><strong>Rins:</strong> Filtração (180L/dia → 1-1,5L urina)</li>
+                <li><strong>Néfrons:</strong> 1-1,2 milhões por rim</li>
+                <li><strong>Bexiga:</strong> Armazenamento (~800mL máximo)</li>
+                <li><strong>Uretra:</strong> Excreção</li>
+            </ul>
+            
+            <p><strong>Funções:</strong></p>
+            <ul>
+                <li>Filtração do sangue</li>
+                <li>Equilíbrio hidroeletrolítico</li>
+                <li>Regulação do pH sanguíneo</li>
+                <li>Produção de eritropoietina (EPO)</li>
+            </ul>
+        `,
+        psicologia: `
+            <h3>PROCESSOS PSICOLÓGICOS BÁSICOS</h3>
+            
+            <h4>Sensação e Percepção</h4>
+            <p><strong>Diferença:</strong></p>
+            <ul>
+                <li><strong>Sensação:</strong> Processo fisiológico de captar estímulos</li>
+                <li><strong>Percepção:</strong> Interpretação cognitiva das sensações</li>
+            </ul>
+            
+            <p><strong>7 Sentidos Humanos:</strong></p>
+            <ol>
+                <li>Visão</li>
+                <li>Audição</li>
+                <li>Olfato</li>
+                <li>Paladar</li>
+                <li>Tato</li>
+                <li>Vestibular (equilíbrio)</li>
+                <li>Proprioceptivo (posição do corpo)</li>
+            </ol>
+            
+            <p><strong>Teoria da Gestalt:</strong></p>
+            <ul>
+                <li><strong>Princípio fundamental:</strong> O todo é maior que a soma das partes</li>
+                <li><strong>Princípios de organização:</strong>
+                    <ul>
+                        <li>Proximidade: elementos próximos são agrupados</li>
+                        <li>Semelhança: elementos semelhantes são agrupados</li>
+                        <li>Fechamento: tendência de completar figuras</li>
+                        <li>Continuidade: preferência por linhas contínuas</li>
+                    </ul>
+                </li>
+                <li><strong>Boa forma:</strong> Equilíbrio, simetria, estabilidade e simplicidade</li>
+            </ul>
+            
+            <h4>Memória</h4>
+            <p><strong>3 Estágios:</strong></p>
+            <ul>
+                <li><strong>Sensorial:</strong> Menos de 1 segundo</li>
+                <li><strong>Curto Prazo:</strong> 15-30 segundos, capacidade 7±2 itens</li>
+                <li><strong>Longo Prazo:</strong> Capacidade ilimitada, permanente</li>
+            </ul>
+            
+            <p><strong>Tipos de Memória de Longo Prazo:</strong></p>
+            <ul>
+                <li><strong>Explícita (Declarativa):</strong>
+                    <ul>
+                        <li>Episódica: eventos pessoais</li>
+                        <li>Semântica: fatos e conceitos</li>
+                    </ul>
+                </li>
+                <li><strong>Implícita (Não-declarativa):</strong>
+                    <ul>
+                        <li>Procedural: habilidades motoras</li>
+                        <li>Condicionamento clássico</li>
+                    </ul>
+                </li>
+            </ul>
+            
+            <h4>Emoções</h4>
+            <p><strong>7 Emoções Universais (Paul Ekman):</strong></p>
+            <ol>
+                <li>Alegria</li>
+                <li>Tristeza</li>
+                <li>Raiva</li>
+                <li>Medo</li>
+                <li>Nojo</li>
+                <li>Surpresa</li>
+                <li>Desprezo</li>
+            </ol>
+            
+            <p><strong>Classificação:</strong></p>
+            <ul>
+                <li><strong>Primárias:</strong> Inatas e universais</li>
+                <li><strong>Secundárias:</strong> Aprendidas culturalmente (culpa, vergonha, orgulho)</li>
+                <li><strong>De fundo:</strong> Estados gerais (calma, tensão, ansiedade)</li>
+            </ul>
+            
+            <h4>Motivação</h4>
+            <p><strong>Pirâmide de Maslow (5 níveis):</strong></p>
+            <ol>
+                <li><strong>Fisiológicas:</strong> Fome, sede, sono</li>
+                <li><strong>Segurança:</strong> Proteção, emprego, saúde</li>
+                <li><strong>Pertencimento:</strong> Família, amizade, aceitação</li>
+                <li><strong>Estima:</strong> Autoestima, respeito, conquista</li>
+                <li><strong>Autorrealização:</strong> Realização do potencial</li>
+            </ol>
+            
+            <p><strong>Tipos:</strong></p>
+            <ul>
+                <li><strong>Intrínseca:</strong> Motivação interna, realização pessoal</li>
+                <li><strong>Extrínseca:</strong> Recompensas ou punições externas</li>
+            </ul>
+            
+            <h4>Pensamento</h4>
+            <p><strong>Resolução de Problemas:</strong></p>
+            <ul>
+                <li><strong>Algoritmo:</strong> Sequência lógica que garante solução</li>
+                <li><strong>Heurística:</strong> Atalho mental rápido mas imperfeito</li>
+            </ul>
+            
+            <p><strong>Vieses Cognitivos:</strong></p>
+            <ul>
+                <li>Tendência de pensar favorecendo certos tipos de informação</li>
+                <li>Confiar em figuras de autoridade</li>
+                <li>Viés de confirmação: buscar informações que confirmam crenças</li>
+            </ul>
+        `,
+        historia: `
+            <h3>HISTÓRIA DA PSICOLOGIA</h3>
+            
+            <h4>Fundamentos</h4>
+            <p><strong>Marco Científico:</strong> 1879 - Wilhelm Wundt cria primeiro laboratório em Leipzig, Alemanha</p>
+            
+            <p><strong>Definição:</strong> Ciência que estuda o comportamento e os processos mentais</p>
+            
+            <h4>Estruturalismo (Wilhelm Wundt)</h4>
+            <ul>
+                <li><strong>Objetivo:</strong> Identificar elementos básicos da consciência</li>
+                <li><strong>Método:</strong> Introspecção controlada</li>
+                <li><strong>Elementos:</strong> Sensações, sentimentos e imagens</li>
+                <li><strong>Analogia:</strong> Mente como química - elementos se combinam</li>
+            </ul>
+            
+            <h4>Funcionalismo (William James)</h4>
+            <ul>
+                <li><strong>Foco:</strong> Função e utilidade dos processos mentais</li>
+                <li><strong>Influência:</strong> Teoria da evolução de Darwin</li>
+                <li><strong>Consciência:</strong> Fluxo contínuo (stream of consciousness)</li>
+                <li><strong>Pergunta:</strong> Para que serve? Como nos ajuda a adaptar?</li>
+                <li><strong>Contribuição:</strong> Base para psicologia aplicada</li>
+            </ul>
+            
+            <h4>Behaviorismo (John B. Watson)</h4>
+            <ul>
+                <li><strong>Manifesto:</strong> 1913</li>
+                <li><strong>Foco:</strong> Comportamento observável e mensurável</li>
+                <li><strong>Rejeita:</strong> Introspecção e estudo da consciência</li>
+                <li><strong>Fórmula:</strong> Estímulo-Resposta (E-R)</li>
+                <li><strong>Mente:</strong> "Caixa preta" não estudável</li>
+                <li><strong>B.F. Skinner:</strong> Condicionamento operante (reforço e punição)</li>
+            </ul>
+            
+            <h4>Gestalt (Wertheimer, Köhler, Koffka)</h4>
+            <ul>
+                <li><strong>Origem:</strong> Alemanha</li>
+                <li><strong>Princípio:</strong> O todo é maior que a soma das partes</li>
+                <li><strong>Foco:</strong> Percepção</li>
+                <li><strong>Insight:</strong> Compreensão súbita da solução</li>
+                <li><strong>Princípios:</strong> Proximidade, similaridade, continuidade, fechamento</li>
+                <li><strong>Figura-fundo:</strong> Objetos destacados do contexto</li>
+            </ul>
+            
+            <h4>Psicanálise (Sigmund Freud)</h4>
+            <ul>
+                <li><strong>Foco:</strong> Inconsciente e seus efeitos no comportamento</li>
+                <li><strong>Estrutura da Personalidade:</strong>
+                    <ul>
+                        <li><strong>Id:</strong> Primitivo, busca prazer imediato</li>
+                        <li><strong>Ego:</strong> Racional, medeia entre Id e realidade</li>
+                        <li><strong>Superego:</strong> Consciência moral, ideais</li>
+                    </ul>
+                </li>
+                <li><strong>Estágios Psicossexuais:</strong>
+                    <ol>
+                        <li>Oral (0-18 meses)</li>
+                        <li>Anal (18 meses - 3 anos)</li>
+                        <li>Fálico (3-6 anos) - Complexo de Édipo</li>
+                        <li>Latência (6-11 anos)</li>
+                        <li>Genital (após puberdade)</li>
+                    </ol>
+                </li>
+                <li><strong>Mecanismos de Defesa:</strong> Repressão, projeção, negação, racionalização, sublimação</li>
+                <li><strong>Método:</strong> Interpretação de sonhos, associação livre</li>
+            </ul>
+            
+            <h4>Comparação das Escolas</h4>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                <tr style="background: #e8f5e9;">
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Escola</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Foco</th>
+                    <th style="border: 1px solid #ddd; padding: 12px; text-align: left;">Método</th>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Estruturalismo</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Estrutura da consciência</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Introspecção</td>
+                </tr>
+                <tr style="background: #f5f5f5;">
+                    <td style="border: 1px solid #ddd; padding: 10px;">Funcionalismo</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Função dos processos mentais</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Observação e experimentação</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Behaviorismo</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Comportamento observável</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Experimentação (E-R)</td>
+                </tr>
+                <tr style="background: #f5f5f5;">
+                    <td style="border: 1px solid #ddd; padding: 10px;">Gestalt</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Percepção e organização</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Experimentação perceptual</td>
+                </tr>
+                <tr>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Psicanálise</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Inconsciente</td>
+                    <td style="border: 1px solid #ddd; padding: 10px;">Análise clínica</td>
+                </tr>
+            </table>
+        `
+    };
+    
+    return contents[section] || '<p>Conteúdo não encontrado.</p>';
+}
+
+// Theme Toggle
+const themeToggle = document.getElementById('themeToggle');
+const themeIcon = document.querySelector('.theme-icon');
+let isDarkMode = localStorage.getItem('darkMode') === 'true';
+
+// Aplicar tema salvo ao carregar
+if (isDarkMode) {
+    document.body.classList.add('dark-mode');
+    themeIcon.innerHTML = '<i class="fas fa-sun"></i>';
+}
+
+themeToggle.addEventListener('click', () => {
+    isDarkMode = !isDarkMode;
+    document.body.classList.toggle('dark-mode');
+    themeIcon.innerHTML = isDarkMode ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+    localStorage.setItem('darkMode', isDarkMode);
+});
+
+// Sistema de Revisão Espaçada (Spaced Repetition)
+let spacedRepetitionData = JSON.parse(localStorage.getItem('spacedRepetitionData')) || {};
+
+// Estrutura: { cardId: { level: 0-5, lastReview: timestamp, nextReview: timestamp, reviews: count } }
+
+function initializeCardSR(cardId) {
+    if (!spacedRepetitionData[cardId]) {
+        spacedRepetitionData[cardId] = {
+            level: 0,
+            lastReview: null,
+            nextReview: Date.now(),
+            reviews: 0,
+            correctStreak: 0
+        };
+    }
+}
+
+function updateCardSR(cardId, performance) {
+    // performance: 'know' (3), 'study' (2), 'dontKnow' (1)
+    const card = spacedRepetitionData[cardId];
+    const now = Date.now();
+    
+    card.lastReview = now;
+    card.reviews++;
+    
+    // Intervalos em dias: 1, 3, 7, 14, 30, 60
+    const intervals = [1, 3, 7, 14, 30, 60];
+    
+    if (performance === 'know') {
+        card.correctStreak++;
+        if (card.level < 5) {
+            card.level++;
+        }
+    } else if (performance === 'study') {
+        // Mantém o nível atual
+        card.correctStreak = 0;
+    } else { // dontKnow
+        card.level = Math.max(0, card.level - 1);
+        card.correctStreak = 0;
+    }
+    
+    // Calcular próxima revisão
+    const daysToAdd = intervals[card.level];
+    card.nextReview = now + (daysToAdd * 24 * 60 * 60 * 1000);
+    
+    // Salvar no localStorage
+    localStorage.setItem('spacedRepetitionData', JSON.stringify(spacedRepetitionData));
+}
+
+function getCardsDueForReview(cards) {
+    const now = Date.now();
+    return cards.filter(card => {
+        const cardId = `${card.topic}-${card.question.substring(0, 50)}`;
+        initializeCardSR(cardId);
+        return spacedRepetitionData[cardId].nextReview <= now;
+    });
+}
+
+function sortCardsByPriority(cards) {
+    return cards.sort((a, b) => {
+        const cardIdA = `${a.topic}-${a.question.substring(0, 50)}`;
+        const cardIdB = `${b.topic}-${b.question.substring(0, 50)}`;
+        
+        initializeCardSR(cardIdA);
+        initializeCardSR(cardIdB);
+        
+        const dataA = spacedRepetitionData[cardIdA];
+        const dataB = spacedRepetitionData[cardIdB];
+        
+        // Prioridade: menor nível primeiro, depois por data de próxima revisão
+        if (dataA.level !== dataB.level) {
+            return dataA.level - dataB.level;
+        }
+        return dataA.nextReview - dataB.nextReview;
+    });
+}
+
+function getCardLevel(cardId) {
+    initializeCardSR(cardId);
+    return spacedRepetitionData[cardId].level;
+}
+
+function getCardStats(cardId) {
+    initializeCardSR(cardId);
+    const data = spacedRepetitionData[cardId];
+    const levelNames = ['Novo', 'Iniciante', 'Aprendendo', 'Praticando', 'Dominando', 'Dominado'];
+    const intervals = ['1 dia', '3 dias', '1 semana', '2 semanas', '1 mês', '2 meses'];
+    
+    return {
+        level: data.level,
+        levelName: levelNames[data.level],
+        nextInterval: intervals[data.level],
+        reviews: data.reviews,
+        correctStreak: data.correctStreak,
+        nextReview: data.nextReview,
+        daysUntilReview: Math.ceil((data.nextReview - Date.now()) / (24 * 60 * 60 * 1000))
+    };
 }

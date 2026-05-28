@@ -948,6 +948,686 @@ const flashcardsData = [
         answer: "Aproximadamente 400 MÚSCULOS ESQUELÉTICOS, representando 40% a 60% da MASSA CORPORAL. Geralmente organizados em PARES no organismo.",
         topic: "Sistema Muscular",
         difficulty: 1
+    },
+    
+    // ============================================
+    // SISTEMA DIGESTÓRIO
+    // ============================================
+    {
+        question: "Quais são as duas divisões do trato gastrointestinal?",
+        answer: "TRATO SUPERIOR: boca, faringe, esôfago e estômago\nTRATO INFERIOR: intestino delgado e intestino grosso",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    {
+        question: "O que é o bolo alimentar?",
+        answer: "Massa formada na boca pela mastigação e mistura com saliva, pronta para ser deglutida.",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    {
+        question: "O que é o quimo?",
+        answer: "Massa pastosa e ácida resultante da ação do suco gástrico sobre o bolo alimentar no estômago.",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    {
+        question: "O que é o quilo?",
+        answer: "Produto da digestão no intestino delgado, resultado da ação do suco pancreático e bile sobre o quimo, pronto para absorção.",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as três porções do intestino delgado?",
+        answer: "1) DUODENO: primeira porção, recebe bile e suco pancreático\n2) JEJUNO: porção média\n3) ÍLEO: porção final, conecta ao intestino grosso",
+        topic: "Sistema Digestório",
+        difficulty: 2
+    },
+    {
+        question: "Qual a função da bile?",
+        answer: "Emulsificar gorduras (quebrar em gotículas menores) para facilitar a digestão por lipases. Produzida no fígado e armazenada na vesícula biliar.",
+        topic: "Sistema Digestório",
+        difficulty: 2
+    },
+    {
+        question: "O que são movimentos peristálticos?",
+        answer: "Contrações musculares involuntárias e coordenadas que impulsionam o alimento ao longo do trato digestório.",
+        topic: "Sistema Digestório",
+        difficulty: 2
+    },
+    {
+        question: "Qual a função do intestino grosso?",
+        answer: "Absorver água e eletrólitos, formar e armazenar fezes, e abrigar bactérias benéficas da flora intestinal.",
+        topic: "Sistema Digestório",
+        difficulty: 2
+    },
+    {
+        question: "O que é a digestão mecânica?",
+        answer: "Quebra física dos alimentos através de mastigação, movimentos peristálticos e contrações estomacais.",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    {
+        question: "O que é a digestão química?",
+        answer: "Quebra de moléculas complexas em moléculas simples através de enzimas digestivas (amilase, pepsina, lipase, etc).",
+        topic: "Sistema Digestório",
+        difficulty: 1
+    },
+    
+    // ============================================
+    // SISTEMA URINÁRIO
+    // ============================================
+    {
+        question: "Quais são os órgãos do sistema urinário?",
+        answer: "RINS (2): filtram o sangue\nURETERES (2): transportam urina dos rins à bexiga\nBEXIGA: armazena urina\nURETRA: elimina urina para o exterior",
+        topic: "Sistema Urinário",
+        difficulty: 1
+    },
+    {
+        question: "O que é o néfron?",
+        answer: "Unidade funcional do rim. Cada rim possui 1 a 1,2 milhões de néfrons responsáveis pela filtração do sangue e formação da urina.",
+        topic: "Sistema Urinário",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as partes do néfron?",
+        answer: "1) GLOMÉRULO: rede de capilares onde ocorre filtração\n2) CÁPSULA DE BOWMAN: envolve o glomérulo\n3) TÚBULO CONTORCIDO PROXIMAL: reabsorção\n4) ALÇA DE HENLE: concentração da urina\n5) TÚBULO CONTORCIDO DISTAL: ajuste fino\n6) DUCTO COLETOR: coleta urina",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "Quantos litros de sangue os rins filtram por dia?",
+        answer: "Aproximadamente 180 LITROS por dia, mas apenas 1 a 2 litros se tornam urina. O resto é reabsorvido.",
+        topic: "Sistema Urinário",
+        difficulty: 1
+    },
+    {
+        question: "O que é reabsorvido pelos néfrons?",
+        answer: "ÁGUA (99%), GLICOSE, AMINOÁCIDOS, SÓDIO, POTÁSSIO e outras substâncias úteis ao organismo.",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "O que é eliminado na urina?",
+        answer: "UREIA (metabolismo de proteínas), CREATININA (metabolismo muscular), ÁCIDO ÚRICO, AMÔNIA e excesso de sais.",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "Quais são as funções dos rins além da filtração?",
+        answer: "1) Regulação do pH sanguíneo\n2) Controle da pressão arterial (renina)\n3) Produção de eritropoietina (EPO) para glóbulos vermelhos\n4) Ativação da vitamina D",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "O que é o trígono vesical?",
+        answer: "Área triangular na base da bexiga formada pelos dois óstios dos ureteres (entrada) e o óstio da uretra (saída).",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "Qual a diferença entre uretra masculina e feminina?",
+        answer: "MASCULINA: 20cm, passa pela próstata, tem função urinária E reprodutiva\nFEMININA: 4cm, apenas função urinária, maior risco de infecção",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    {
+        question: "O que causa cálculo renal (pedra nos rins)?",
+        answer: "Concentração alta de cristais (oxalato de cálcio, ácido úrico) na urina, geralmente por desidratação ou dieta inadequada.",
+        topic: "Sistema Urinário",
+        difficulty: 2
+    },
+    
+    // ============================================
+    // SISTEMA TEGUMENTAR
+    // ============================================
+    {
+        question: "Quais são as três camadas da pele?",
+        answer: "1) EPIDERME: camada mais externa, sem vasos sanguíneos\n2) DERME: camada intermediária com vasos, nervos e anexos\n3) HIPODERME: camada profunda de tecido adiposo",
+        topic: "Sistema Tegumentar",
+        difficulty: 1
+    },
+    {
+        question: "O que é a melanina?",
+        answer: "Pigmento produzido pelos melanócitos na camada basal da epiderme. Protege contra raios UV e determina a cor da pele.",
+        topic: "Sistema Tegumentar",
+        difficulty: 1
+    },
+    {
+        question: "O que é a queratina?",
+        answer: "Proteína impermeabilizante produzida pelos queratinócitos na epiderme. Confere resistência e proteção à pele.",
+        topic: "Sistema Tegumentar",
+        difficulty: 1
+    },
+    {
+        question: "Quais são os anexos da pele?",
+        answer: "1) PELOS\n2) UNHAS\n3) GLÂNDULAS SEBÁCEAS (produzem sebo)\n4) GLÂNDULAS SUDORÍPARAS (produzem suor)",
+        topic: "Sistema Tegumentar",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as cinco camadas da epiderme?",
+        answer: "De fora para dentro:\n1) CÓRNEA: células mortas queratinizadas\n2) LÚCIDA: apenas em pele espessa\n3) GRANULOSA: células com grânulos\n4) ESPINHOSA: células com desmossomos\n5) BASAL: células em divisão e melanócitos",
+        topic: "Sistema Tegumentar",
+        difficulty: 3
+    },
+    {
+        question: "Como a pele regula a temperatura corporal?",
+        answer: "CALOR: vasodilatação + sudorese (evaporação resfria)\nFRIO: vasoconstrição + piloereção (arrepio) + tremor muscular",
+        topic: "Sistema Tegumentar",
+        difficulty: 2
+    },
+    {
+        question: "Qual a função das glândulas sebáceas?",
+        answer: "Produzir SEBO que lubrifica e impermeabiliza a pele e pelos. Conectadas aos folículos pilosos.",
+        topic: "Sistema Tegumentar",
+        difficulty: 2
+    },
+    {
+        question: "Qual a função das glândulas sudoríparas?",
+        answer: "Produzir SUOR para regular temperatura corporal e eliminar resíduos (ureia, sais). Existem dois tipos: écrinas (todo corpo) e apócrinas (axilas, virilha).",
+        topic: "Sistema Tegumentar",
+        difficulty: 2
+    },
+    {
+        question: "Como a pele participa da síntese de vitamina D?",
+        answer: "Raios UV (sol) convertem 7-desidrocolesterol em vitamina D3 na pele. Essencial para absorção de cálcio.",
+        topic: "Sistema Tegumentar",
+        difficulty: 2
+    },
+    {
+        question: "Quais são as fases da cicatrização?",
+        answer: "1) HEMOSTASIA: coagulação\n2) INFLAMAÇÃO: limpeza da ferida\n3) PROLIFERAÇÃO: formação de tecido novo\n4) REMODELAÇÃO: organização do colágeno",
+        topic: "Sistema Tegumentar",
+        difficulty: 3
+    },
+    
+    // ============================================
+    // PROCESSOS PSICOLÓGICOS BÁSICOS
+    // ============================================
+    
+    // PENSAMENTO E SOLUÇÃO DE PROBLEMAS
+    {
+        question: "O que é pensamento?",
+        answer: "Processo mental de manipular informações para formar conceitos, tomar decisões, resolver problemas e criar ideias.",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 1
+    },
+    {
+        question: "Quais são os tipos de pensamento?",
+        answer: "1) CONVERGENTE: busca uma resposta correta\n2) DIVERGENTE: gera múltiplas soluções criativas\n3) CRÍTICO: avalia informações logicamente\n4) CRIATIVO: produz ideias originais",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 2
+    },
+    {
+        question: "O que são heurísticas?",
+        answer: "Atalhos mentais que simplificam decisões complexas. São rápidos mas podem levar a erros (vieses cognitivos).",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 2
+    },
+    {
+        question: "O que é o viés de confirmação?",
+        answer: "Tendência de buscar, interpretar e lembrar informações que confirmam nossas crenças pré-existentes, ignorando evidências contrárias.",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 2
+    },
+    {
+        question: "O que é fixação funcional?",
+        answer: "Dificuldade de ver objetos além de sua função usual, limitando a criatividade na solução de problemas.",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 2
+    },
+    {
+        question: "Quais são as etapas da solução de problemas?",
+        answer: "1) IDENTIFICAÇÃO do problema\n2) DEFINIÇÃO e análise\n3) GERAÇÃO de alternativas\n4) AVALIAÇÃO das opções\n5) IMPLEMENTAÇÃO da solução\n6) AVALIAÇÃO dos resultados",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 2
+    },
+    {
+        question: "O que é insight?",
+        answer: "Compreensão súbita da solução de um problema, o momento 'Aha!' quando a resposta aparece de repente.",
+        topic: "Pensamento e Solução de Problemas",
+        difficulty: 1
+    },
+    
+    // EMOÇÕES
+    {
+        question: "O que são emoções?",
+        answer: "Respostas complexas envolvendo experiência subjetiva, expressão fisiológica e comportamental a estímulos significativos.",
+        topic: "Emoções",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as emoções básicas segundo Paul Ekman?",
+        answer: "ALEGRIA, TRISTEZA, RAIVA, MEDO, NOJO e SURPRESA. São universais e reconhecidas em todas as culturas.",
+        topic: "Emoções",
+        difficulty: 1
+    },
+    {
+        question: "Qual a diferença entre emoção e sentimento?",
+        answer: "EMOÇÃO: resposta automática e breve a estímulo\nSENTIMENTO: experiência consciente e duradoura da emoção",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    {
+        question: "O que é a Teoria de James-Lange?",
+        answer: "Sentimos emoções PORQUE nosso corpo reage. Exemplo: corremos do perigo, então sentimos medo (não o contrário).",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    {
+        question: "O que é a Teoria de Cannon-Bard?",
+        answer: "Emoção e resposta fisiológica ocorrem SIMULTANEAMENTE e independentemente, ambas originadas no tálamo.",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    {
+        question: "O que é a Teoria de Schachter-Singer (dois fatores)?",
+        answer: "Emoção = ATIVAÇÃO FISIOLÓGICA + INTERPRETAÇÃO COGNITIVA da situação. A mesma ativação pode gerar emoções diferentes.",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    {
+        question: "O que é inteligência emocional?",
+        answer: "Capacidade de: 1) Perceber emoções, 2) Usar emoções para facilitar pensamento, 3) Compreender emoções, 4) Regular emoções.",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    {
+        question: "Qual o papel da amígdala nas emoções?",
+        answer: "Processa emoções, especialmente MEDO e RAIVA. Ativa respostas de luta ou fuga antes da consciência.",
+        topic: "Emoções",
+        difficulty: 2
+    },
+    
+    // ENQUADRAMENTO
+    {
+        question: "O que é enquadramento (framing)?",
+        answer: "A maneira como uma informação é apresentada, que pode influenciar decisões e julgamentos sem alterar os fatos objetivos.",
+        topic: "Enquadramento",
+        difficulty: 1
+    },
+    {
+        question: "Exemplo de enquadramento em cirurgia:",
+        answer: "'90% de taxa de sobrevivência' parece mais seguro que '10% de taxa de mortalidade', embora sejam estatisticamente idênticos.",
+        topic: "Enquadramento",
+        difficulty: 1
+    },
+    {
+        question: "Exemplo de enquadramento em produtos:",
+        answer: "Carne '75% magra' parece mais saudável que '25% de gordura', mas é a mesma composição.",
+        topic: "Enquadramento",
+        difficulty: 1
+    },
+    {
+        question: "Como o enquadramento afetou planos de aposentadoria nos EUA?",
+        answer: "Mudança de 'optar por participar' para 'optar por NÃO participar' aumentou inscrições de 49% para 86%. A inércia favorece a opção padrão.",
+        topic: "Enquadramento",
+        difficulty: 2
+    },
+    {
+        question: "Por que o enquadramento funciona?",
+        answer: "Explora vieses cognitivos como aversão à perda, efeito de ancoragem e tendência a aceitar opções padrão (inércia).",
+        topic: "Enquadramento",
+        difficulty: 2
+    },
+    
+    // MEMÓRIA
+    {
+        question: "Quais são os três tipos de memória?",
+        answer: "1) SENSORIAL: segundos, registro automático\n2) CURTO PRAZO (trabalho): 20-30 segundos, 7±2 itens\n3) LONGO PRAZO: permanente, capacidade ilimitada",
+        topic: "Memória",
+        difficulty: 1
+    },
+    {
+        question: "O que é memória de trabalho?",
+        answer: "Sistema que mantém e manipula informações temporariamente durante tarefas cognitivas. Inclui alça fonológica, esboço visuoespacial e executivo central.",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "Qual a diferença entre memória explícita e implícita?",
+        answer: "EXPLÍCITA (declarativa): consciente, fatos e eventos\nIMPLÍCITA (não-declarativa): inconsciente, habilidades e hábitos",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "O que é memória episódica?",
+        answer: "Memória de eventos pessoais específicos com contexto temporal e espacial. Exemplo: seu último aniversário.",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "O que é memória semântica?",
+        answer: "Memória de conhecimento geral e fatos sem contexto pessoal. Exemplo: Paris é a capital da França.",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "Onde está localizado o hipocampo e qual sua função?",
+        answer: "Localizado no lobo temporal medial. Essencial para formação de novas memórias explícitas e navegação espacial.",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "O que é o efeito de primazia e recência?",
+        answer: "PRIMAZIA: lembramos melhor os primeiros itens (memória longo prazo)\nRECÊNCIA: lembramos melhor os últimos itens (memória curto prazo)",
+        topic: "Memória",
+        difficulty: 2
+    },
+    {
+        question: "O que causa o esquecimento?",
+        answer: "1) Decaimento temporal\n2) Interferência (proativa ou retroativa)\n3) Falha na recuperação\n4) Amnésia\n5) Repressão (teoria psicanalítica)",
+        topic: "Memória",
+        difficulty: 2
+    },
+    
+    // MOTIVAÇÃO
+    {
+        question: "O que é motivação?",
+        answer: "Processo que inicia, dirige e mantém comportamentos orientados a objetivos. Envolve fatores biológicos, emocionais, sociais e cognitivos.",
+        topic: "Motivação",
+        difficulty: 1
+    },
+    {
+        question: "Qual a diferença entre motivação intrínseca e extrínseca?",
+        answer: "INTRÍNSECA: vem de dentro, prazer na atividade\nEXTRÍNSECA: vem de fora, recompensas ou punições externas",
+        topic: "Motivação",
+        difficulty: 1
+    },
+    {
+        question: "O que é a Hierarquia de Necessidades de Maslow?",
+        answer: "Pirâmide de necessidades:\nBase: Fisiológicas, Segurança\nMeio: Sociais, Estima\nTopo: Autorrealização\nNecessidades inferiores devem ser satisfeitas primeiro.",
+        topic: "Motivação",
+        difficulty: 2
+    },
+    {
+        question: "O que é a Teoria da Autodeterminação?",
+        answer: "Motivação intrínseca requer satisfação de 3 necessidades psicológicas:\n1) AUTONOMIA\n2) COMPETÊNCIA\n3) PERTENCIMENTO",
+        topic: "Motivação",
+        difficulty: 2
+    },
+    {
+        question: "O que é o efeito de superjustificação?",
+        answer: "Recompensas externas podem DIMINUIR a motivação intrínseca. Exemplo: pagar criança para ler pode reduzir prazer natural pela leitura.",
+        topic: "Motivação",
+        difficulty: 2
+    },
+    {
+        question: "O que são metas de aproximação e evitação?",
+        answer: "APROXIMAÇÃO: buscar resultados positivos (ex: tirar nota alta)\nEVITAÇÃO: evitar resultados negativos (ex: não reprovar)",
+        topic: "Motivação",
+        difficulty: 2
+    },
+    
+    // POR QUE O AMOR É IMPORTANTE
+    {
+        question: "Qual a tese central do livro 'Por que o amor é importante'?",
+        answer: "O amor e cuidado afetivo nos primeiros anos são fatores BIOLÓGICOS essenciais para o desenvolvimento saudável do cérebro.",
+        topic: "Por que o amor é importante",
+        difficulty: 1
+    },
+    {
+        question: "Quando são estabelecidas as fundações da vida emocional?",
+        answer: "Durante a GESTAÇÃO e os DOIS PRIMEIROS ANOS de vida, quando o cérebro está em desenvolvimento acelerado.",
+        topic: "Por que o amor é importante",
+        difficulty: 1
+    },
+    {
+        question: "O que é o 'cérebro social'?",
+        answer: "Córtex pré-frontal orbital, região que se desenvolve quase inteiramente APÓS o nascimento e é moldada pelas experiências afetivas precoces.",
+        topic: "Por que o amor é importante",
+        difficulty: 2
+    },
+    {
+        question: "Como o bebê nasce em termos de desenvolvimento cerebral?",
+        answer: "Com cérebro muito IMATURO (apenas 25% do tamanho adulto), permitindo que experiências moldem sua estrutura.",
+        topic: "Por que o amor é importante",
+        difficulty: 1
+    },
+    {
+        question: "O que é corregulação emocional?",
+        answer: "Quando o cuidador regula as emoções do bebê (acalmando, confortando), ensinando-o gradualmente a se autorregular.",
+        topic: "Por que o amor é importante",
+        difficulty: 2
+    },
+    {
+        question: "Como o estresse afeta o cérebro do bebê?",
+        answer: "Cortisol cronicamente alto pode DANIFICAR o hipocampo e córtex pré-frontal, afetando memória e regulação emocional.",
+        topic: "Por que o amor é importante",
+        difficulty: 2
+    },
+    {
+        question: "O que acontece quando bebês recebem interações positivas?",
+        answer: "Liberam beta-endorfina e dopamina, neurotransmissores que ajudam o cérebro social a crescer e se desenvolver adequadamente.",
+        topic: "Por que o amor é importante",
+        difficulty: 2
+    },
+    {
+        question: "O que é alexitimia?",
+        answer: "Dificuldade em identificar e descrever emoções, frequentemente resultado de cuidados emocionalmente inadequados na infância.",
+        topic: "Por que o amor é importante",
+        difficulty: 2
+    },
+    {
+        question: "O que a epigenética revela sobre experiências precoces?",
+        answer: "O ambiente afetivo pode LIGAR ou DESLIGAR genes, alterando sua expressão de forma potencialmente transmissível às próximas gerações.",
+        topic: "Por que o amor é importante",
+        difficulty: 3
+    },
+    
+    // ============================================
+    // HISTÓRIA DA PSICOLOGIA
+    // ============================================
+    
+    // PERSPECTIVAS TEÓRICAS INICIAIS
+    {
+        question: "Quando e onde foi fundado o primeiro laboratório de psicologia?",
+        answer: "1879, em Leipzig, Alemanha, por Wilhelm Wundt. Marco do nascimento da psicologia científica.",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 1
+    },
+    {
+        question: "O que é estruturalismo?",
+        answer: "Primeira escola de psicologia (Wundt, Titchener). Estudava a ESTRUTURA da consciência através da introspecção.",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 1
+    },
+    {
+        question: "O que é funcionalismo?",
+        answer: "Escola americana (William James). Estudava a FUNÇÃO da consciência e como ela ajuda na adaptação ao ambiente.",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 1
+    },
+    {
+        question: "O que é behaviorismo?",
+        answer: "Escola que estuda apenas comportamentos OBSERVÁVEIS, rejeitando introspecção. Fundada por John Watson, desenvolvida por Skinner.",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 1
+    },
+    {
+        question: "Qual a diferença entre condicionamento clássico e operante?",
+        answer: "CLÁSSICO (Pavlov): associação entre estímulos\nOPERANTE (Skinner): comportamento modificado por consequências (reforço/punição)",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 2
+    },
+    {
+        question: "O que é a psicologia humanista?",
+        answer: "Terceira força (Maslow, Rogers). Foca no potencial humano, crescimento pessoal e autorrealização. Reação ao behaviorismo e psicanálise.",
+        topic: "Perspectivas Teóricas Iniciais",
+        difficulty: 2
+    },
+    
+    // GESTALT
+    {
+        question: "O que significa Gestalt?",
+        answer: "Palavra alemã que significa 'forma' ou 'configuração'. Princípio: 'O todo é maior que a soma das partes'.",
+        topic: "Gestalt",
+        difficulty: 1
+    },
+    {
+        question: "Quem foram os fundadores da Gestalt?",
+        answer: "Max Wertheimer, Wolfgang Köhler e Kurt Koffka, na Alemanha no início do século XX.",
+        topic: "Gestalt",
+        difficulty: 1
+    },
+    {
+        question: "Quais são os princípios de organização perceptual da Gestalt?",
+        answer: "1) PROXIMIDADE: elementos próximos são agrupados\n2) SIMILARIDADE: elementos semelhantes são agrupados\n3) CONTINUIDADE: preferimos linhas contínuas\n4) FECHAMENTO: completamos figuras incompletas\n5) FIGURA-FUNDO: separamos objeto de fundo",
+        topic: "Gestalt",
+        difficulty: 2
+    },
+    {
+        question: "O que é insight na Gestalt?",
+        answer: "Compreensão súbita da solução, reorganização perceptual do problema. Estudado por Köhler em experimentos com chimpanzés.",
+        topic: "Gestalt",
+        difficulty: 2
+    },
+    
+    // PSICANÁLISE
+    {
+        question: "Quem fundou a psicanálise?",
+        answer: "Sigmund Freud, médico neurologista austríaco, no final do século XIX.",
+        topic: "Psicanálise",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as três instâncias da personalidade segundo Freud?",
+        answer: "ID: impulsos inconscientes, princípio do prazer\nEGO: mediador consciente, princípio da realidade\nSUPEREGO: moral e ideais internalizados",
+        topic: "Psicanálise",
+        difficulty: 2
+    },
+    {
+        question: "O que são mecanismos de defesa?",
+        answer: "Estratégias inconscientes do ego para lidar com ansiedade e conflitos. Exemplos: repressão, negação, projeção, racionalização.",
+        topic: "Psicanálise",
+        difficulty: 2
+    },
+    {
+        question: "Quais são os estágios psicossexuais de Freud?",
+        answer: "1) ORAL (0-1 ano)\n2) ANAL (1-3 anos)\n3) FÁLICO (3-6 anos)\n4) LATÊNCIA (6-puberdade)\n5) GENITAL (puberdade+)",
+        topic: "Psicanálise",
+        difficulty: 2
+    },
+    {
+        question: "O que é o complexo de Édipo?",
+        answer: "Conflito na fase fálica envolvendo atração pelo genitor do sexo oposto e rivalidade com o do mesmo sexo.",
+        topic: "Psicanálise",
+        difficulty: 2
+    },
+    {
+        question: "Quem foi Carl Jung e como diferia de Freud?",
+        answer: "Discípulo de Freud que desenvolveu psicologia analítica. Enfatizou inconsciente COLETIVO e arquétipos, não apenas sexualidade.",
+        topic: "Psicanálise",
+        difficulty: 2
+    },
+    
+    // PSICOLOGIA E PROFISSÃO
+    {
+        question: "Quando a profissão de psicólogo foi regulamentada no Brasil?",
+        answer: "1962, pela Lei 4.119. Estabeleceu requisitos de formação e áreas de atuação.",
+        topic: "Psicologia e Profissão",
+        difficulty: 1
+    },
+    {
+        question: "Quando foi criado o Conselho Federal de Psicologia (CFP)?",
+        answer: "1971, para fiscalizar e regulamentar o exercício profissional da psicologia no Brasil.",
+        topic: "Psicologia e Profissão",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as principais áreas de atuação do psicólogo?",
+        answer: "Clínica, Organizacional, Educacional, Jurídica, Esporte, Social, Hospitalar, Trânsito, entre outras.",
+        topic: "Psicologia e Profissão",
+        difficulty: 1
+    },
+    {
+        question: "O que diferencia psicólogo de um bom amigo?",
+        answer: "Psicólogo usa conhecimento CIENTÍFICO, técnicas apropriadas, intervenção planejada, sigilo profissional e formação específica.",
+        topic: "Psicologia e Profissão",
+        difficulty: 2
+    },
+    {
+        question: "O que são testes psicológicos?",
+        answer: "Instrumentos científicos padronizados para avaliar personalidade, inteligência, atenção, memória, etc. Uso exclusivo de psicólogos.",
+        topic: "Psicologia e Profissão",
+        difficulty: 2
+    },
+    
+    // INFLUÊNCIA DA MEDICINA
+    {
+        question: "Quando iniciou o primeiro curso de Psicologia no Brasil?",
+        answer: "1953, na PUC-Rio, antes mesmo da regulamentação da profissão em 1962.",
+        topic: "Influência da Medicina",
+        difficulty: 1
+    },
+    {
+        question: "Onde foram criados os primeiros laboratórios de Psicologia no Brasil?",
+        answer: "Nos MANICÔMIOS (hospitais psiquiátricos), mostrando forte influência da medicina na origem da psicologia brasileira.",
+        topic: "Influência da Medicina",
+        difficulty: 1
+    },
+    {
+        question: "Quais são os períodos da Psicologia no Brasil?",
+        answer: "1) COLONIAL (1549-1890): jesuítas\n2) PRÉ-UNIVERSITÁRIO (1890-1938): laboratórios em manicômios\n3) UNIVERSITÁRIO (1938-1962): cursos\n4) PROFISSIONAL (1962-presente): regulamentação",
+        topic: "Influência da Medicina",
+        difficulty: 2
+    },
+    {
+        question: "Quem foi Franco da Rocha?",
+        answer: "Psiquiatra que fundou o Hospício de Juquery em São Paulo (1898), importante para desenvolvimento da psicologia no Brasil.",
+        topic: "Influência da Medicina",
+        difficulty: 2
+    },
+    {
+        question: "O que foi a Liga Brasileira de Higiene Mental?",
+        answer: "Fundada em 1923 por Gustavo Riedel para modernizar o atendimento psiquiátrico no Brasil.",
+        topic: "Influência da Medicina",
+        difficulty: 2
+    },
+    
+    // SENSO COMUM VS CIÊNCIA
+    {
+        question: "O que é senso comum?",
+        answer: "Conhecimento intuitivo, superficial e não sistemático usado no cotidiano. Baseado em experiências pessoais e tradição.",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 1
+    },
+    {
+        question: "O que diferencia ciência de senso comum?",
+        answer: "CIÊNCIA: sistemática, controlada, verificável, baseada em evidências\nSENSO COMUM: intuitivo, assistemático, não verificável",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 1
+    },
+    {
+        question: "Quais são as formas de conhecimento humano?",
+        answer: "1) Senso comum\n2) Ciência\n3) Filosofia\n4) Religião\n5) Arte",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 1
+    },
+    {
+        question: "O que é subjetividade?",
+        answer: "Síntese singular de cada pessoa, construída através de experiências sociais e culturais ao longo do desenvolvimento.",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 1
+    },
+    {
+        question: "Qual o objeto de estudo específico da Psicologia?",
+        answer: "A SUBJETIVIDADE humana - como cada pessoa constrói sua experiência única do mundo.",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 1
+    },
+    {
+        question: "Por que a Psicologia é considerada uma 'soft science'?",
+        answer: "Pela dificuldade de formular leis universais para o comportamento humano, que é complexo e influenciado por múltiplos fatores.",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 2
+    },
+    {
+        question: "Como a Psicologia se tornou ciência?",
+        answer: "Definindo objeto de estudo, delimitando campo, formulando métodos de investigação e desenvolvendo teorias consistentes.",
+        topic: "Senso Comum vs Ciência",
+        difficulty: 2
     }
 ];
 
