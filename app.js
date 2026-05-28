@@ -1284,6 +1284,11 @@ function showCard() {
     
     // Animação suave
     flashcard.style.animation = 'fadeIn 0.3s ease';
+    
+    // === GAMIFICAÇÃO: Iniciar timer ===
+    if (typeof startCardTimer !== 'undefined') {
+        startCardTimer();
+    }
 }
 
 function getDifficultyBadge(difficulty) {
@@ -1364,6 +1369,33 @@ function markCard(type) {
     statistics[type]++;
     updateStatistics();
     
+    // === GAMIFICAÇÃO ===
+    // Parar timer e obter tempo
+    const elapsed = stopCardTimer();
+    
+    // Atualizar estatísticas de gamificação
+    if (typeof gamification !== 'undefined') {
+        gamification.stats.totalCards++;
+        
+        // Atualizar combo
+        const correct = type === 'know';
+        updateCombo(correct);
+        
+        // Verificar resposta rápida
+        if (correct && elapsed < 5) {
+            gamification.stats.fastAnswers++;
+            addXP(5, '⚡ Resposta Rápida!');
+        }
+        
+        // Atualizar desafio diário
+        if (correct) {
+            updateDailyChallengeProgress();
+        }
+        
+        // Verificar conquistas
+        checkAchievements();
+    }
+    
     // Feedback visual
     const buttons = {
         know: knowBtn,
@@ -1373,6 +1405,16 @@ function markCard(type) {
     
     const button = buttons[type];
     button.style.transform = 'scale(1.1)';
+    
+    // Criar partículas no botão clicado
+    if (typeof createParticles !== 'undefined') {
+        const rect = button.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const color = type === 'know' ? '#4ecdc4' : type === 'study' ? '#ffd700' : '#ff6b6b';
+        createParticles(x, y, color);
+    }
+    
     setTimeout(() => {
         button.style.transform = 'scale(1)';
     }, 200);
@@ -1381,6 +1423,10 @@ function markCard(type) {
     setTimeout(() => {
         if (currentIndex < currentCards.length - 1) {
             showNextCard();
+            // Iniciar timer para próximo card
+            if (typeof startCardTimer !== 'undefined') {
+                startCardTimer();
+            }
         } else {
             // Fim dos cards
             showCompletionMessage();
@@ -2181,3 +2227,805 @@ function getCardStats(cardId) {
         daysUntilReview: Math.ceil((data.nextReview - Date.now()) / (24 * 60 * 60 * 1000))
     };
 }
+
+
+// ============================================
+// SISTEMA DE GAMIFICAÇÃO AGRESSIVO
+// ============================================
+
+// Estado Global de Gamificação
+const gamification = {
+    xp: 0,
+    level: 1,
+    coins: 0,
+    streak: 0,
+    lastStudyDate: null,
+    combo: 0,
+    achievements: [],
+    dailyChallenge: {
+        target: 20,
+        progress: 0,
+        completed: false
+    },
+    stats: {
+        totalCards: 0,
+        correctAnswers: 0,
+        fastAnswers: 0,
+        perfectSessions: 0
+    }
+};
+
+// Níveis e XP necessário
+const LEVELS = [
+    { level: 1, name: 'Iniciante', xpRequired: 0, coins: 0 },
+    { level: 2, name: 'Estudante', xpRequired: 100, coins: 100 },
+    { level: 3, name: 'Dedicado', xpRequired: 250, coins: 150 },
+    { level: 4, name: 'Aplicado', xpRequired: 500, coins: 200 },
+    { level: 5, name: 'Expert', xpRequired: 1000, coins: 300 },
+    { level: 6, name: 'Mestre', xpRequired: 2000, coins: 400 },
+    { level: 7, name: 'Sábio', xpRequired: 3500, coins: 500 },
+    { level: 8, name: 'Gênio', xpRequired: 5500, coins: 750 },
+    { level: 9, name: 'Lenda', xpRequired: 8500, coins: 1000 },
+    { level: 10, name: 'IMORTAL', xpRequired: 12000, coins: 2000 }
+];
+
+// Conquistas disponíveis
+const ACHIEVEMENTS = [
+    {
+        id: 'first_card',
+        name: 'Primeira Vitória',
+        description: 'Complete seu primeiro flashcard',
+        icon: '🎯',
+        xp: 50,
+        condition: () => gamification.stats.totalCards >= 1
+    },
+    {
+        id: 'streak_3',
+        name: 'Consistente',
+        description: 'Estude 3 dias seguidos',
+        icon: '🔥',
+        xp: 100,
+        condition: () => gamification.streak >= 3
+    },
+    {
+        id: 'streak_7',
+        name: 'Maratonista',
+        description: 'Estude 7 dias seguidos',
+        icon: '🏃',
+        xp: 250,
+        condition: () => gamification.streak >= 7
+    },
+    {
+        id: 'streak_30',
+        name: 'Imparável',
+        description: 'Estude 30 dias seguidos',
+        icon: '💪',
+        xp: 1000,
+        condition: () => gamification.streak >= 30
+    },
+    {
+        id: 'perfect_10',
+        name: 'Perfeccionista',
+        description: 'Acerte 10 cards seguidos',
+        icon: '⭐',
+        xp: 150,
+        condition: () => gamification.combo >= 10
+    },
+    {
+        id: 'speed_demon',
+        name: 'Velocista',
+        description: 'Responda 10 cards em menos de 2 minutos',
+        icon: '⚡',
+        xp: 200,
+        condition: () => gamification.stats.fastAnswers >= 10
+    },
+    {
+        id: 'night_owl',
+        name: 'Coruja Noturna',
+        description: 'Estude após 22h',
+        icon: '🦉',
+        xp: 100,
+        condition: () => {
+            const hour = new Date().getHours();
+            return hour >= 22 || hour < 6;
+        }
+    },
+    {
+        id: 'early_bird',
+        name: 'Madrugador',
+        description: 'Estude antes das 7h',
+        icon: '🌅',
+        xp: 100,
+        condition: () => new Date().getHours() < 7
+    },
+    {
+        id: 'dedicated_50',
+        name: 'Dedicado',
+        description: 'Complete 50 flashcards',
+        icon: '📚',
+        xp: 300,
+        condition: () => gamification.stats.totalCards >= 50
+    },
+    {
+        id: 'dedicated_100',
+        name: 'Estudioso',
+        description: 'Complete 100 flashcards',
+        icon: '🎓',
+        xp: 500,
+        condition: () => gamification.stats.totalCards >= 100
+    },
+    {
+        id: 'dedicated_500',
+        name: 'Mestre do Conhecimento',
+        description: 'Complete 500 flashcards',
+        icon: '👑',
+        xp: 2000,
+        condition: () => gamification.stats.totalCards >= 500
+    },
+    {
+        id: 'combo_20',
+        name: 'Em Chamas',
+        description: 'Combo de 20 acertos',
+        icon: '🔥',
+        xp: 400,
+        condition: () => gamification.combo >= 20
+    },
+    {
+        id: 'level_5',
+        name: 'Ascensão',
+        description: 'Alcance o nível 5',
+        icon: '🚀',
+        xp: 500,
+        condition: () => gamification.level >= 5
+    },
+    {
+        id: 'level_10',
+        name: 'Lendário',
+        description: 'Alcance o nível 10',
+        icon: '⚡',
+        xp: 2000,
+        condition: () => gamification.level >= 10
+    }
+];
+
+// Mensagens motivacionais
+const MOTIVATIONAL_MESSAGES = {
+    combo: {
+        5: ['Boa!', 'Mandou bem!', 'Isso aí!'],
+        10: ['Incrível!', 'Você está voando!', 'Arrasando!'],
+        15: ['SENSACIONAL!', 'IMPARÁVEL!', 'DESTRUINDO!'],
+        20: ['LENDÁRIO!', 'VOCÊ É FERA!', 'MONSTRO!']
+    },
+    correct: ['Perfeito!', 'Excelente!', 'Show!', 'Mandou bem!', 'Isso aí!'],
+    incorrect: ['Não desista!', 'Você consegue!', 'Tente novamente!', 'Foco!', 'Vamos lá!'],
+    levelUp: [
+        'Você está DESTRUINDO!',
+        'Continue assim!',
+        'Imparável!',
+        'Você é INCRÍVEL!',
+        'ARRASOU!'
+    ]
+};
+
+// Timer para respostas
+let cardTimer = {
+    startTime: null,
+    interval: null,
+    elapsed: 0
+};
+
+// Inicializar gamificação
+function initGamification() {
+    loadGamificationData();
+    updateGamificationUI();
+    checkStreak();
+    initDailyChallenge();
+    setupGamificationListeners();
+}
+
+// Carregar dados salvos
+function loadGamificationData() {
+    const saved = localStorage.getItem('gamification');
+    if (saved) {
+        const data = JSON.parse(saved);
+        Object.assign(gamification, data);
+    }
+}
+
+// Salvar dados
+function saveGamificationData() {
+    localStorage.setItem('gamification', JSON.stringify(gamification));
+}
+
+// Atualizar UI
+function updateGamificationUI() {
+    // Atualizar nível
+    document.getElementById('levelNumber').textContent = gamification.level;
+    document.getElementById('levelName').textContent = getCurrentLevelName();
+    
+    // Atualizar XP
+    const currentLevel = LEVELS.find(l => l.level === gamification.level);
+    const nextLevel = LEVELS.find(l => l.level === gamification.level + 1);
+    
+    if (nextLevel) {
+        const xpInLevel = gamification.xp - currentLevel.xpRequired;
+        const xpNeeded = nextLevel.xpRequired - currentLevel.xpRequired;
+        const percentage = (xpInLevel / xpNeeded) * 100;
+        
+        document.getElementById('xpBar').style.width = percentage + '%';
+        document.getElementById('xpText').textContent = 
+            `${Math.floor(xpInLevel)} / ${xpNeeded} XP`;
+    } else {
+        document.getElementById('xpBar').style.width = '100%';
+        document.getElementById('xpText').textContent = 'NÍVEL MÁXIMO!';
+    }
+    
+    // Atualizar streak
+    document.getElementById('streakCount').textContent = gamification.streak;
+    
+    // Atualizar moedas
+    document.getElementById('coinsCount').textContent = gamification.coins;
+    
+    // Atualizar conquistas
+    const unlockedCount = gamification.achievements.length;
+    document.getElementById('achievementsCount').textContent = unlockedCount;
+}
+
+// Obter nome do nível atual
+function getCurrentLevelName() {
+    const level = LEVELS.find(l => l.level === gamification.level);
+    return level ? level.name : 'Iniciante';
+}
+
+// Adicionar XP
+function addXP(amount, reason = '') {
+    const oldLevel = gamification.level;
+    gamification.xp += amount;
+    
+    // Verificar level up
+    checkLevelUp(oldLevel);
+    
+    // Mostrar XP ganho
+    showXPGain(amount, reason);
+    
+    updateGamificationUI();
+    saveGamificationData();
+}
+
+// Verificar level up
+function checkLevelUp(oldLevel) {
+    const newLevel = LEVELS.filter(l => gamification.xp >= l.xpRequired).pop();
+    
+    if (newLevel && newLevel.level > oldLevel) {
+        gamification.level = newLevel.level;
+        gamification.coins += newLevel.coins;
+        showLevelUpModal(newLevel);
+        createConfetti();
+    }
+}
+
+// Mostrar modal de level up
+function showLevelUpModal(level) {
+    const modal = document.getElementById('levelUpModal');
+    document.getElementById('newLevelNumber').textContent = level.level;
+    document.getElementById('newLevelName').textContent = level.name;
+    document.getElementById('levelUpCoins').textContent = level.coins;
+    
+    modal.style.display = 'flex';
+    
+    // Mensagem aleatória
+    const messages = MOTIVATIONAL_MESSAGES.levelUp;
+    const message = messages[Math.floor(Math.random() * messages.length)];
+    modal.querySelector('.level-up-message').textContent = message;
+}
+
+// Mostrar XP ganho
+function showXPGain(amount, reason) {
+    const message = document.createElement('div');
+    message.className = 'xp-gain-popup';
+    message.innerHTML = `+${amount} XP${reason ? '<br>' + reason : ''}`;
+    message.style.cssText = `
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: linear-gradient(135deg, #ffd700, #ffed4e);
+        color: #333;
+        padding: 20px 40px;
+        border-radius: 15px;
+        font-size: 1.5rem;
+        font-weight: bold;
+        z-index: 9999;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        animation: xpPopup 1s ease-out forwards;
+    `;
+    
+    document.body.appendChild(message);
+    
+    setTimeout(() => {
+        message.remove();
+    }, 1000);
+}
+
+// Adicionar moedas
+function addCoins(amount) {
+    gamification.coins += amount;
+    updateGamificationUI();
+    saveGamificationData();
+    
+    // Animação de moedas caindo
+    createCoinAnimation();
+}
+
+// Animação de moedas
+function createCoinAnimation() {
+    for (let i = 0; i < 10; i++) {
+        setTimeout(() => {
+            const coin = document.createElement('div');
+            coin.textContent = '🪙';
+            coin.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: ${100 + Math.random() * 50}px;
+                font-size: 2rem;
+                z-index: 9999;
+                animation: coinFall 1s ease-in forwards;
+                pointer-events: none;
+            `;
+            document.body.appendChild(coin);
+            
+            setTimeout(() => coin.remove(), 1000);
+        }, i * 100);
+    }
+}
+
+// Sistema de Combo
+function updateCombo(correct) {
+    if (correct) {
+        gamification.combo++;
+        gamification.stats.correctAnswers++;
+        
+        // Mostrar combo se >= 3
+        if (gamification.combo >= 3) {
+            showComboCounter();
+        }
+        
+        // Mensagem motivacional baseada no combo
+        if (gamification.combo >= 5) {
+            const tier = Math.floor(gamification.combo / 5) * 5;
+            const messages = MOTIVATIONAL_MESSAGES.combo[tier] || MOTIVATIONAL_MESSAGES.combo[20];
+            if (messages) {
+                showMotivationalMessage(messages[Math.floor(Math.random() * messages.length)]);
+            }
+        }
+        
+        // XP com multiplicador de combo
+        const multiplier = 1 + (gamification.combo * 0.1);
+        const baseXP = 10;
+        const bonusXP = Math.floor(baseXP * multiplier) - baseXP;
+        
+        addXP(Math.floor(baseXP * multiplier), bonusXP > 0 ? `Combo x${multiplier.toFixed(1)}!` : '');
+        
+    } else {
+        // Resetar combo
+        if (gamification.combo >= 3) {
+            showMotivationalMessage(
+                MOTIVATIONAL_MESSAGES.incorrect[Math.floor(Math.random() * MOTIVATIONAL_MESSAGES.incorrect.length)]
+            );
+        }
+        gamification.combo = 0;
+        hideComboCounter();
+    }
+    
+    checkAchievements();
+    saveGamificationData();
+}
+
+// Mostrar contador de combo
+function showComboCounter() {
+    const counter = document.getElementById('comboCounter');
+    const number = document.getElementById('comboNumber');
+    const multiplier = document.getElementById('comboMultiplier');
+    
+    number.textContent = gamification.combo;
+    multiplier.textContent = `x${(1 + gamification.combo * 0.1).toFixed(1)}`;
+    
+    counter.style.display = 'block';
+    
+    // Esconder após 2 segundos
+    setTimeout(() => {
+        if (gamification.combo < 3) {
+            hideComboCounter();
+        }
+    }, 2000);
+}
+
+// Esconder contador de combo
+function hideComboCounter() {
+    const counter = document.getElementById('comboCounter');
+    counter.style.display = 'none';
+}
+
+// Mostrar mensagem motivacional
+function showMotivationalMessage(text) {
+    const message = document.getElementById('motivationalMessage');
+    const textElement = document.getElementById('motivationalText');
+    
+    textElement.textContent = text;
+    message.style.display = 'block';
+    
+    setTimeout(() => {
+        message.style.display = 'none';
+    }, 2000);
+}
+
+// Sistema de Streak
+function checkStreak() {
+    const today = new Date().toDateString();
+    const lastDate = gamification.lastStudyDate;
+    
+    if (!lastDate) {
+        // Primeiro dia
+        gamification.streak = 1;
+        gamification.lastStudyDate = today;
+    } else if (lastDate === today) {
+        // Já estudou hoje
+        return;
+    } else {
+        const last = new Date(lastDate);
+        const now = new Date(today);
+        const diffDays = Math.floor((now - last) / (1000 * 60 * 60 * 24));
+        
+        if (diffDays === 1) {
+            // Dia consecutivo
+            gamification.streak++;
+            gamification.lastStudyDate = today;
+            
+            // Bônus de streak
+            const bonusXP = gamification.streak * 5;
+            addXP(bonusXP, `Streak de ${gamification.streak} dias!`);
+            addCoins(gamification.streak * 2);
+        } else if (diffDays > 1) {
+            // Perdeu o streak
+            if (gamification.streak >= 3) {
+                showStreakLostMessage(gamification.streak);
+            }
+            gamification.streak = 1;
+            gamification.lastStudyDate = today;
+        }
+    }
+    
+    updateGamificationUI();
+    saveGamificationData();
+}
+
+// Mostrar aviso de streak perdido
+function showStreakLostMessage(lostStreak) {
+    alert(`Você perdeu seu streak de ${lostStreak} dias! 😢\nMas não desista! Comece um novo streak hoje!`);
+}
+
+// Verificar se streak está em risco
+function checkStreakRisk() {
+    const today = new Date().toDateString();
+    const lastDate = gamification.lastStudyDate;
+    
+    if (lastDate && lastDate !== today) {
+        const last = new Date(lastDate);
+        const now = new Date();
+        const diffHours = Math.floor((now - last) / (1000 * 60 * 60));
+        
+        // Se passou mais de 20 horas, mostrar aviso
+        if (diffHours >= 20 && diffHours < 24) {
+            showStreakWarning();
+        }
+    }
+}
+
+// Mostrar aviso de streak em risco
+function showStreakWarning() {
+    const warning = document.getElementById('streakWarning');
+    document.getElementById('warningStreakDays').textContent = gamification.streak;
+    warning.style.display = 'flex';
+}
+
+// Sistema de Conquistas
+function checkAchievements() {
+    ACHIEVEMENTS.forEach(achievement => {
+        // Se já desbloqueou, pular
+        if (gamification.achievements.includes(achievement.id)) {
+            return;
+        }
+        
+        // Verificar condição
+        if (achievement.condition()) {
+            unlockAchievement(achievement);
+        }
+    });
+}
+
+// Desbloquear conquista
+function unlockAchievement(achievement) {
+    gamification.achievements.push(achievement.id);
+    addXP(achievement.xp, 'Conquista!');
+    showAchievementToast(achievement);
+    saveGamificationData();
+}
+
+// Mostrar toast de conquista
+function showAchievementToast(achievement) {
+    const toast = document.getElementById('achievementToast');
+    document.getElementById('achievementName').textContent = achievement.name;
+    document.getElementById('achievementDescription').textContent = achievement.description;
+    document.getElementById('achievementXP').textContent = achievement.xp;
+    toast.querySelector('.achievement-icon').textContent = achievement.icon;
+    
+    toast.style.display = 'flex';
+    
+    setTimeout(() => {
+        toast.style.animation = 'toastSlideOut 0.5s ease-out forwards';
+        setTimeout(() => {
+            toast.style.display = 'none';
+            toast.style.animation = '';
+        }, 500);
+    }, 3000);
+}
+
+// Desafio Diário
+function initDailyChallenge() {
+    const today = new Date().toDateString();
+    const savedChallenge = localStorage.getItem('dailyChallenge');
+    
+    if (savedChallenge) {
+        const data = JSON.parse(savedChallenge);
+        if (data.date === today) {
+            gamification.dailyChallenge = data.challenge;
+        } else {
+            // Novo dia, novo desafio
+            resetDailyChallenge();
+        }
+    } else {
+        resetDailyChallenge();
+    }
+    
+    updateDailyChallengeUI();
+}
+
+// Resetar desafio diário
+function resetDailyChallenge() {
+    gamification.dailyChallenge = {
+        target: 20,
+        progress: 0,
+        completed: false
+    };
+    saveDailyChallenge();
+}
+
+// Salvar desafio diário
+function saveDailyChallenge() {
+    const today = new Date().toDateString();
+    localStorage.setItem('dailyChallenge', JSON.stringify({
+        date: today,
+        challenge: gamification.dailyChallenge
+    }));
+}
+
+// Atualizar progresso do desafio
+function updateDailyChallengeProgress() {
+    if (!gamification.dailyChallenge.completed) {
+        gamification.dailyChallenge.progress++;
+        
+        if (gamification.dailyChallenge.progress >= gamification.dailyChallenge.target) {
+            completeDailyChallenge();
+        }
+        
+        updateDailyChallengeUI();
+        saveDailyChallenge();
+    }
+}
+
+// Completar desafio diário
+function completeDailyChallenge() {
+    gamification.dailyChallenge.completed = true;
+    addXP(500, 'Desafio Diário Completo!');
+    addCoins(100);
+    showMotivationalMessage('🎉 DESAFIO COMPLETO! 🎉');
+}
+
+// Atualizar UI do desafio
+function updateDailyChallengeUI() {
+    const challenge = document.getElementById('dailyChallenge');
+    const progress = gamification.dailyChallenge.progress;
+    const target = gamification.dailyChallenge.target;
+    const percentage = (progress / target) * 100;
+    
+    document.getElementById('challengeProgressFill').style.width = percentage + '%';
+    document.getElementById('challengeProgressText').textContent = `${progress}/${target}`;
+    
+    if (gamification.dailyChallenge.completed) {
+        challenge.style.opacity = '0.7';
+        document.getElementById('challengeDescription').textContent = '✅ Desafio Completo!';
+    }
+    
+    // Mostrar desafio apenas no modo flashcard
+    if (document.getElementById('flashcardContainer').style.display !== 'none') {
+        challenge.style.display = 'flex';
+    }
+}
+
+// Timer do Card
+function startCardTimer() {
+    cardTimer.startTime = Date.now();
+    cardTimer.elapsed = 0;
+    
+    cardTimer.interval = setInterval(() => {
+        cardTimer.elapsed = (Date.now() - cardTimer.startTime) / 1000;
+        document.getElementById('timerDisplay').textContent = cardTimer.elapsed.toFixed(1) + 's';
+    }, 100);
+}
+
+// Parar timer
+function stopCardTimer() {
+    if (cardTimer.interval) {
+        clearInterval(cardTimer.interval);
+        cardTimer.interval = null;
+    }
+    return cardTimer.elapsed;
+}
+
+// Verificar resposta rápida
+function checkFastAnswer(elapsed) {
+    if (elapsed < 5) {
+        gamification.stats.fastAnswers++;
+        addXP(5, '⚡ Resposta Rápida!');
+        checkAchievements();
+    }
+}
+
+// Criar confete
+function createConfetti() {
+    const colors = ['#ffd700', '#ff6b6b', '#4ecdc4', '#95e1d3', '#f9ca24'];
+    
+    for (let i = 0; i < 50; i++) {
+        setTimeout(() => {
+            const confetti = document.createElement('div');
+            confetti.className = 'confetti';
+            confetti.style.left = Math.random() * 100 + '%';
+            confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.animationDelay = Math.random() * 0.5 + 's';
+            document.body.appendChild(confetti);
+            
+            setTimeout(() => confetti.remove(), 3000);
+        }, i * 30);
+    }
+}
+
+// Criar partículas
+function createParticles(x, y, color) {
+    for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.style.left = x + 'px';
+        particle.style.top = y + 'px';
+        particle.style.background = color;
+        
+        const angle = (Math.PI * 2 * i) / 15;
+        const velocity = 50 + Math.random() * 50;
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+        
+        particle.style.setProperty('--tx', tx + 'px');
+        particle.style.setProperty('--ty', ty + 'px');
+        
+        document.body.appendChild(particle);
+        
+        setTimeout(() => particle.remove(), 800);
+    }
+}
+
+// Mostrar galeria de conquistas
+function showAchievementsGallery() {
+    const modal = document.getElementById('achievementsModal');
+    const grid = document.getElementById('achievementsGrid');
+    
+    grid.innerHTML = '';
+    
+    ACHIEVEMENTS.forEach(achievement => {
+        const unlocked = gamification.achievements.includes(achievement.id);
+        
+        const card = document.createElement('div');
+        card.className = 'achievement-card' + (unlocked ? '' : ' locked');
+        card.innerHTML = `
+            <div class="achievement-card-icon">${achievement.icon}</div>
+            <div class="achievement-card-name">${achievement.name}</div>
+            <div class="achievement-card-description">${achievement.description}</div>
+            <div class="achievement-card-reward">+${achievement.xp} XP</div>
+        `;
+        
+        grid.appendChild(card);
+    });
+    
+    modal.style.display = 'flex';
+}
+
+// Setup de listeners
+function setupGamificationListeners() {
+    // Fechar modal de level up
+    document.getElementById('closeLevelUpModal').addEventListener('click', () => {
+        document.getElementById('levelUpModal').style.display = 'none';
+    });
+    
+    // Fechar aviso de streak
+    document.getElementById('closeStreakWarning').addEventListener('click', () => {
+        document.getElementById('streakWarning').style.display = 'none';
+    });
+    
+    // Botão de conquistas
+    document.getElementById('achievementsBtn').addEventListener('click', showAchievementsGallery);
+    
+    // Fechar modal de conquistas
+    document.getElementById('closeAchievementsModal').addEventListener('click', () => {
+        document.getElementById('achievementsModal').style.display = 'none';
+    });
+    
+    // Verificar streak em risco ao carregar
+    checkStreakRisk();
+}
+
+// Integração com sistema existente já feita diretamente nas funções markCard e showCard
+
+// Adicionar animação de XP popup ao CSS dinamicamente
+const style = document.createElement('style');
+style.textContent = `
+    @keyframes xpPopup {
+        0% {
+            transform: translate(-50%, -50%) scale(0);
+            opacity: 0;
+        }
+        50% {
+            transform: translate(-50%, -50%) scale(1.2);
+            opacity: 1;
+        }
+        100% {
+            transform: translate(-50%, -100%) scale(1);
+            opacity: 0;
+        }
+    }
+    
+    @keyframes coinFall {
+        0% {
+            transform: translateY(0) rotate(0deg);
+            opacity: 1;
+        }
+        100% {
+            transform: translateY(80px) rotate(360deg);
+            opacity: 0;
+        }
+    }
+    
+    @keyframes toastSlideOut {
+        0% {
+            right: 20px;
+            opacity: 1;
+        }
+        100% {
+            right: -400px;
+            opacity: 0;
+        }
+    }
+`;
+document.head.appendChild(style);
+
+// Inicializar quando o DOM estiver pronto
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initGamification);
+} else {
+    initGamification();
+}
+
+// Exportar funções para uso global
+window.gamification = gamification;
+window.addXP = addXP;
+window.addCoins = addCoins;
+window.updateCombo = updateCombo;
+window.checkAchievements = checkAchievements;
+window.showAchievementsGallery = showAchievementsGallery;

@@ -10,6 +10,34 @@
 </head>
 <body>
     <div class="container">
+        <!-- Gamification Bar -->
+        <div class="gamification-bar" id="gamificationBar">
+            <div class="gamification-left">
+                <div class="level-badge" id="levelBadge">
+                    <i class="fas fa-star"></i>
+                    <span id="levelNumber">1</span>
+                </div>
+                <div class="xp-container">
+                    <div class="xp-bar-wrapper">
+                        <div class="xp-bar" id="xpBar"></div>
+                        <div class="xp-text" id="xpText">0 / 100 XP</div>
+                    </div>
+                    <div class="level-name" id="levelName">Iniciante</div>
+                </div>
+            </div>
+            <div class="gamification-right">
+                <div class="streak-container" id="streakContainer">
+                    <i class="fas fa-fire"></i>
+                    <span id="streakCount">0</span>
+                    <span class="streak-label">dias</span>
+                </div>
+                <div class="coins-container" id="coinsContainer">
+                    <i class="fas fa-coins"></i>
+                    <span id="coinsCount">0</span>
+                </div>
+            </div>
+        </div>
+
         <!-- Header -->
         <header class="header">
             <div class="header-content">
@@ -22,6 +50,38 @@
                 </button>
             </div>
         </header>
+
+        <!-- Combo Counter (Hidden by default) -->
+        <div class="combo-counter" id="comboCounter" style="display: none;">
+            <div class="combo-flame">🔥</div>
+            <div class="combo-number" id="comboNumber">0</div>
+            <div class="combo-text">COMBO!</div>
+            <div class="combo-multiplier" id="comboMultiplier">x1.0</div>
+        </div>
+
+        <!-- Motivational Message -->
+        <div class="motivational-message" id="motivationalMessage" style="display: none;">
+            <span id="motivationalText"></span>
+        </div>
+
+        <!-- Daily Challenge Banner -->
+        <div class="daily-challenge" id="dailyChallenge" style="display: none;">
+            <div class="challenge-icon">🎯</div>
+            <div class="challenge-content">
+                <div class="challenge-title">Desafio do Dia</div>
+                <div class="challenge-description" id="challengeDescription">Acerte 20 flashcards hoje!</div>
+                <div class="challenge-progress">
+                    <div class="challenge-progress-bar">
+                        <div class="challenge-progress-fill" id="challengeProgressFill"></div>
+                    </div>
+                    <span id="challengeProgressText">0/20</span>
+                </div>
+            </div>
+            <div class="challenge-reward">
+                <i class="fas fa-gift"></i>
+                <span>+500 XP</span>
+            </div>
+        </div>
 
         <!-- Mode Selection -->
         <div class="mode-selection" id="modeSelection">
@@ -148,6 +208,18 @@
 
         <!-- Flashcard Container -->
         <div class="flashcard-container" id="flashcardContainer" style="display: none;">
+            <!-- Timer and Achievements Button -->
+            <div class="flashcard-header">
+                <div class="card-timer" id="cardTimer">
+                    <i class="fas fa-clock"></i>
+                    <span id="timerDisplay">0.0s</span>
+                </div>
+                <button class="achievements-btn" id="achievementsBtn" title="Ver Conquistas">
+                    <i class="fas fa-trophy"></i>
+                    <span class="achievements-count" id="achievementsCount">0</span>
+                </button>
+            </div>
+
             <div class="flashcard" id="flashcard">
                 <div class="flashcard-inner">
                     <div class="flashcard-front">
@@ -336,6 +408,78 @@
                 </div>
                 <div class="modal-body" id="reportContent">
                     <!-- Conteúdo será preenchido dinamicamente -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Level Up Modal -->
+        <div class="modal level-up-modal" id="levelUpModal" style="display: none;">
+            <div class="modal-content level-up-content">
+                <div class="level-up-animation">
+                    <div class="level-up-stars">
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="level-up-badge">
+                        <i class="fas fa-trophy"></i>
+                        <span id="newLevelNumber">2</span>
+                    </div>
+                    <h2 class="level-up-title">SUBIU DE NÍVEL!</h2>
+                    <div class="level-up-name" id="newLevelName">Estudante</div>
+                    <div class="level-up-message">Você está DESTRUINDO! Continue assim!</div>
+                    <div class="level-up-rewards">
+                        <div class="reward-item">
+                            <i class="fas fa-coins"></i>
+                            <span>+<span id="levelUpCoins">100</span> moedas</span>
+                        </div>
+                    </div>
+                    <button class="level-up-btn" id="closeLevelUpModal">
+                        <i class="fas fa-rocket"></i> CONTINUAR ARRASANDO!
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Achievement Unlocked Toast -->
+        <div class="achievement-toast" id="achievementToast" style="display: none;">
+            <div class="achievement-icon">
+                <i class="fas fa-trophy"></i>
+            </div>
+            <div class="achievement-content">
+                <div class="achievement-title">CONQUISTA DESBLOQUEADA!</div>
+                <div class="achievement-name" id="achievementName">Primeira Vitória</div>
+                <div class="achievement-description" id="achievementDescription">Complete seu primeiro flashcard</div>
+            </div>
+            <div class="achievement-xp">
+                +<span id="achievementXP">50</span> XP
+            </div>
+        </div>
+
+        <!-- Streak Warning Modal -->
+        <div class="streak-warning" id="streakWarning" style="display: none;">
+            <div class="streak-warning-content">
+                <div class="streak-warning-icon">🔥</div>
+                <h3>SEU STREAK ESTÁ EM RISCO!</h3>
+                <p>Você vai perder seu streak de <strong id="warningStreakDays">0</strong> dias!</p>
+                <p class="streak-warning-time">Estude hoje para manter sua sequência!</p>
+                <button class="streak-warning-btn" id="closeStreakWarning">
+                    <i class="fas fa-fire"></i> VAMOS LÁ!
+                </button>
+            </div>
+        </div>
+
+        <!-- Achievements Gallery Modal -->
+        <div class="modal" id="achievementsModal" style="display: none;">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-trophy"></i> Suas Conquistas</h2>
+                    <button class="close-modal" id="closeAchievementsModal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="achievements-grid" id="achievementsGrid">
+                        <!-- Conquistas serão preenchidas dinamicamente -->
+                    </div>
                 </div>
             </div>
         </div>
